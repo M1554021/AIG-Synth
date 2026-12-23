@@ -1,0 +1,345 @@
+<!DOCTYPE HTML>
+<html lang="zh-Hant">
+<head>
+	<title>實驗結果與失敗分析｜ AIG-Synth</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="stylesheet" href="assets/css/custom.css" />
+	<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body class="is-preload">
+	<div id="wrapper">
+
+		<!-- 頂部導覽列 -->
+		<nav id="top-navbar">
+			<a href="index.html" class="brand">AIG-Synth.graph</a>
+			<ul>
+				<li><a href="index.html">研究問題</a></li>
+				<li><a href="methods.html">研究方法</a></li>
+				<li><a href="results.html">實驗結果</a></li>
+				<li><a href="team.html">團隊成員</a></li>
+				<li>
+					<a href="https://github.com" target="_blank" class="nav-github-link" title="檢視 GitHub 原始碼">
+						<img src="images/github.webp" alt="GitHub" class="nav-github-icon" />
+						<span>GitHub</span>
+					</a>
+				</li>
+			</ul>
+		</nav>
+
+		<div class="container-box">
+
+			<div class="page-header">
+				<div class="sec-label">EMPIRICAL RESULTS &amp; LIMITATIONS</div>
+				<h1>實驗結果與失敗分析</h1>
+				<p>從 27 個基準電路的統計檢定結果，解析結構解釋力與跨電路預測邊界</p>
+			</div>
+
+			<!-- 1. KEY METRICS：無框橫向大數字指標列（垂直細線分隔，取消 4 個黑框） -->
+			<section class="sec-block">
+				<div class="sec-label">KEY METRICS SUMMARY</div>
+				<h2 class="dash-h2">核心統計檢定指標</h2>
+
+				<div class="open-kpi-strip">
+					<div class="okpi-col">
+						<div class="okpi-val">ρ = 0.567</div>
+						<div class="okpi-title">電路層級最強正相關</div>
+						<p class="dash-p">輸出層級與平均節點減少率顯著相關（p ≈ 0.002）</p>
+					</div>
+
+					<div class="okpi-col">
+						<div class="okpi-val">0.697</div>
+						<div class="okpi-title">扣除規模後偏相關</div>
+						<p class="dash-p">控制電路節點數後，輸出層級特徵關聯度進一步提升</p>
+					</div>
+
+					<div class="okpi-col">
+						<div class="okpi-val">p = 0.0148</div>
+						<div class="okpi-title">面積操作效應置換檢定</div>
+						<p class="dash-p">5,000 次置換檢定中，僅「面積」出現 8 組 BH q &lt; 0.1 訊號</p>
+					</div>
+
+					<div class="okpi-col">
+						<div class="okpi-val muted">R² ≈ −0.008</div>
+						<div class="okpi-title">留一電路預測泛化力</div>
+						<p class="dash-p">脊迴歸對未見過新電路的預測力接近 0，揭示線性限制</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- 2. CIRCUIT-LEVEL VARIANCE：58% : 38% 緊湊雙欄 + 50% 滿格比例尺 + 頭尾極端值高亮 -->
+			<section class="sec-block" id="circuit-variance-sec">
+				<div class="sec-label">CIRCUIT-LEVEL VARIANCE</div>
+				<h2 class="dash-h2">電路本身決定了大部分效果：電路間差異是序列間的 91.5 倍</h2>
+
+				<div class="variance-layout">
+					<!-- 左側 (58%)：27 個電路動態長條圖 -->
+					<div class="dark-card bar-chart-panel">
+						<div class="bar-chart-header">
+							<span>基準電路（Benchmark IPs, N = 27）</span>
+							<span>平均節點減少率（軸線上限 50%）</span>
+						</div>
+						<div id="circuit-bars-container" class="circuit-bars-list"></div>
+					</div>
+
+					<!-- 右側 (38%)：舒展排版的 91.5x 與兩段結論 -->
+					<div class="variance-open-text">
+						<div class="v-big-stat">
+							<div class="v-big-top-row">
+								<span class="v-big-num" id="variance-multiplier">91.5×</span>
+								<strong class="dash-h3">電路間變異 ÷ 序列內變異</strong>
+							</div>
+							<div class="v-big-sub">跨電路變異數 0.0095 vs. 序列內變異數 0.0001</div>
+						</div>
+
+						<div class="v-open-block">
+							<h3 class="dash-h3">極端落差：換電路的影響遠大於換序列</h3>
+							<p class="dash-p">
+								執行完全相同的 1,500 條合成序列，各電路平均節點減少率從最低 <code>vga_lcd</code> 的 <strong>1.6%</strong>，一路攀升至最高 <code>mem_ctrl</code> 的 <strong>42.9%</strong>。這證實電路本身的拓撲結構決定了絕大部分化簡潛力。
+							</p>
+						</div>
+
+						<div class="v-open-block">
+							<h3 class="dash-h3">資料基準一致性驗證</h3>
+							<p class="dash-p">
+								<code>mem_ctrl</code> 原始圖檔與官方字典相差 1,785 個節點；本研究分母統一採官方字典紀錄，且敏感度測試證實排除該電路後整體統計結論維持不變。
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 3. INTERACTIVE ECHARTS SHOWCASE：透明底色互動圖表（徹底消滅白底圖片） -->
+			<section class="sec-block">
+				<div class="sec-label">INTERACTIVE VISUALIZATION</div>
+				<h2 class="dash-h2">實驗結果互動圖表與統計解讀</h2>
+
+				<div class="chart-tabs-nav" role="tablist">
+					<button class="chart-tab-btn active" data-tab="tab-fig1">01. 輸出層級相關性</button>
+					<button class="chart-tab-btn" data-tab="tab-fig2">02. 操作×特徵面積熱圖</button>
+					<button class="chart-tab-btn" data-tab="tab-fig3">03. 正相關穩健性 (resub -z)</button>
+					<button class="chart-tab-btn" data-tab="tab-fig4">04. 負相關穩健性 (refactor -z)</button>
+				</div>
+
+				<div class="chart-stage">
+					<!-- Tab 1 -->
+					<div class="chart-pane active" id="tab-fig1">
+						<div class="chart-showcase">
+							<div id="echart-fig1" class="echarts-canvas"></div>
+							<div class="showcase-info">
+								<h3 class="dash-h3">輸出層級與平均節點減少率散佈圖</h3>
+								<p class="dash-p">滑鼠移至圖表散佈點可檢視各基準電路名稱與具體數值（Spearman ρ = 0.57，控制規模後升至 <strong>0.70</strong>）。</p>
+								<ul class="dash-bullets">
+									<li><strong>唯一通過多重校正：</strong>19 項特徵同時檢定下，唯一通過 Bonferroni 門檻（p &lt; 0.0026）的指標。</li>
+									<li><strong>拓撲結構意義：</strong>邏輯輸出層級越深的電路，通常蘊含越大的結構化簡空間。</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- Tab 2 -->
+					<div class="chart-pane" id="tab-fig2">
+						<div class="chart-showcase">
+							<div id="echart-fig2" class="echarts-canvas"></div>
+							<div class="showcase-info">
+								<h3 class="dash-h3">面積是唯一出現可靠訊號的指標</h3>
+								<p class="dash-p">呈現 7 種操作與關鍵結構特徵在「技術映射後面積」上的標準化效應相關性（滑鼠移至格子檢視 ρ 值）。</p>
+
+								<div class="heatmap-mini-kpis">
+									<div class="hm-kpi-box good">
+										<div class="hm-kpi-val">p = 0.015</div>
+										<div class="dash-p">置換檢定整體顯著</div>
+									</div>
+									<div class="hm-kpi-box good">
+										<div class="hm-kpi-val">8 組</div>
+										<div class="dash-p">BH 校正 q &lt; 0.1 通過</div>
+									</div>
+									<div class="hm-kpi-box muted">
+										<div class="hm-kpi-val">皆不顯著</div>
+										<div class="dash-p">節點・層數・延遲</div>
+									</div>
+								</div>
+
+								<ul class="dash-bullets">
+									<li><strong>色彩方向解讀：</strong>暖橘色代表特徵越大時面積相對變大；亮藍色代表面積縮小更明顯。</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- Tab 3 -->
+					<div class="chart-pane" id="tab-fig3">
+						<div class="chart-showcase">
+							<div id="echart-fig3" class="echarts-canvas"></div>
+							<div class="showcase-info">
+								<h3 class="dash-h3">正相關穩健性：resub -z × 輸出平均層級</h3>
+								<p class="dash-p">檢驗 <code>resub -z</code> 標準化面積效應與輸出層級之間的強正相關 ρ = 0.68。</p>
+								<ul class="dash-bullets">
+									<li><strong>非離群值主導：</strong>排除任一電路（含極端值 <code>fpu</code>）後，ρ 仍穩定維持於 <strong>0.64 ～ 0.74</strong>。</li>
+									<li><strong>排除規模干擾：</strong>扣除節點數影響後，偏相關係數進一步升至 <strong>0.75</strong>。</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- Tab 4 -->
+					<div class="chart-pane" id="tab-fig4">
+						<div class="chart-showcase">
+							<div id="echart-fig4" class="echarts-canvas"></div>
+							<div class="showcase-info">
+								<h3 class="dash-h3">負相關穩健性：refactor -z × 平均扇出</h3>
+								<p class="dash-p">檢驗 <code>refactor -z</code> 標準化面積效應與節點平均扇出之間的強負相關（ρ = −0.60）。</p>
+								<ul class="dash-bullets">
+									<li><strong>高扇出優勢：</strong>平均扇出越高的電路，執行 <code>refactor -z</code> 後面積縮減效益越顯著。</li>
+									<li><strong>留一敏感度穩定：</strong>輪流移除任一基準電路後，ρ 穩定落於 <strong>−0.66 ～ −0.55</strong> 區間。</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 4. FAILURE ANALYSIS：透明散佈圖 + 精簡 3 點「問題 ➔ 原因」短句對照 -->
+			<section class="sec-block">
+				<div class="sec-label">FAILURE ANALYSIS &amp; LIMITATIONS</div>
+				<h2 class="dash-h2">失敗分析與跨電路預測限制</h2>
+
+				<div class="failure-dashboard-grid">
+					<!-- 左側：透明背景 LOO 預測對比圖 -->
+					<div class="dark-card failure-chart-panel">
+						<div id="echart-loo" class="echarts-canvas" style="height: 360px;"></div>
+					</div>
+
+					<!-- 右側：無多餘技術細節的 3 點「問題 ➔ 原因」短句對照 -->
+					<div class="failure-causes-open">
+						<h3 class="dash-h3" style="margin-bottom: 1rem !important;">為何現有模型無法準確預測新電路？</h3>
+
+						<div class="cause-pair">
+							<div class="cp-problem">01 ｜ R² ≈ −0.008 跨電路預測失效</div>
+							<p class="dash-p"><strong>主因：樣本數偏小且受極端值拉偏</strong> — 僅 27 個電路進行 19 維留一法迴歸，<code>mem_ctrl</code> 實際減少 42.9% 但模型僅預測約 14%（最佳 α = 30 亦僅解釋 13%）。</p>
+						</div>
+
+						<div class="cause-pair">
+							<div class="cp-problem">02 ｜ 操作次數僅解釋 5%–28% 電路內變異</div>
+							<p class="dash-p"><strong>主因：尚未納入 20 步指令的排列順序</strong> — 僅統計各操作出現頻率，忽略了先 <code>balance</code> 再 <code>rewrite</code> 與順序相反時的交互作用。</p>
+						</div>
+
+						<div class="cause-pair" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
+							<div class="cp-problem">03 ｜ 多重目標校正後 p ≈ 0.06</div>
+							<p class="dash-p"><strong>主因：四項評估指標合併檢定門檻嚴格</strong> — 面積單獨置換檢定雖達 p = 0.015，但合併節點、層數與延遲校正後應定位為探索性線索。</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 5. CONCLUSION & FUTURE WORK：無框 2 欄純文字條列（消除左右大黑框） -->
+			<section class="sec-block" style="border-bottom: none; padding-bottom: 1.5rem;">
+				<div class="sec-label">CONCLUSION &amp; FUTURE WORK</div>
+				<h2 class="dash-h2">結論與未來方向</h2>
+
+				<div class="takeaway-banner">
+					<span class="takeaway-tag">CORE TAKEAWAY</span>
+					<span class="dash-h3">電路比序列重要；結構特徵與效果有關但預測力不足；面積是唯一有可靠訊號的指標。</span>
+				</div>
+
+				<div class="open-two-cols">
+					<!-- 左欄：無框三大實證結論 -->
+					<div>
+						<h3 class="dash-h3" style="margin-bottom: 1.1rem !important;">三大實證結論</h3>
+
+						<div class="open-num-row">
+							<span class="on-num blue">01</span>
+							<div>
+								<strong class="dash-h3">電路間差異遠大於序列間（91.5 倍）</strong>
+								<p class="dash-p">輸出層級與平均節點減少率呈顯著正相關 ρ = 0.57 ，但現有線性模型尚無法精準預測新設計（留一法 R² ≤ 0.13）。</p>
+							</div>
+						</div>
+
+						<div class="open-num-row">
+							<span class="on-num blue">02</span>
+							<div>
+								<strong class="dash-h3">操作層級只有面積有可靠訊號（p = 0.015）</strong>
+								<p class="dash-p">在 5,000 次置換檢定中，僅技術映射後面積通過整體檢定；<code>resub</code> 與 <code>refactor -z</code> 的面積效應分別隨輸出層級與平均扇出系統性變化。</p>
+							</div>
+						</div>
+
+						<div class="open-num-row">
+							<span class="on-num blue">03</span>
+							<div>
+								<strong class="dash-h3">操作次數解釋力有限，序列順序是下一個關鍵</strong>
+								<p class="dash-p">僅計算操作頻率只能解釋約 5%–28% 的電路內變異，指令先後排列與交互作用才是決定最佳化幅度的核心。</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- 右欄：無框三大未來方向 -->
+					<div>
+						<h3 class="dash-h3" style="margin-bottom: 1.1rem !important;">三大未來改進方向</h3>
+
+						<div class="open-num-row">
+							<span class="on-num green">01</span>
+							<div>
+								<strong class="dash-h3">擴大電路樣本規模（N = 27 → 42）</strong>
+								<p class="dash-p">補齊 OpenABC-D 官方標籤收錄的其餘 15 個基準電路設計圖檔，提升跨電路統計檢定力與迴歸泛化穩定度。</p>
+							</div>
+						</div>
+
+						<div class="open-num-row">
+							<span class="on-num green">02</span>
+							<div>
+								<strong class="dash-h3">導入序列模型與圖神經網路（GNN）</strong>
+								<p class="dash-p">突破線性計數模型限制，結合序列模型與 GNN 直接捕捉 20 步指令順序與局部子圖結構的交互作用。</p>
+							</div>
+						</div>
+
+						<div class="open-num-row">
+							<span class="on-num green">03</span>
+							<div>
+								<strong class="dash-h3">深入驗證圖轉換微觀機制</strong>
+								<p class="dash-p">追蹤 <code>resub</code> 與 <code>refactor -z</code> 在不同拓撲深度與高扇出區域的實際子圖替換量，從演算法底層驗證規律。</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- 頁面底部導覽按鈕 -->
+				<div class="chapter-nav-wrapper">
+					<a href="methods.html" class="chapter-card prev">
+						<div class="chapter-icon-circle">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+						</div>
+						<div class="chapter-text">
+							<span class="chapter-label">PREVIOUS CHAPTER</span>
+							<span class="chapter-title">研究方法與對照實驗設計</span>
+						</div>
+					</a>
+					<a href="team.html" class="chapter-card">
+						<div class="chapter-text">
+							<span class="chapter-label">NEXT CHAPTER</span>
+							<span class="chapter-title">團隊成員與 AI 使用聲明</span>
+						</div>
+						<div class="chapter-icon-circle">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+						</div>
+					</a>
+				</div>
+			</section>
+
+		</div>
+
+		<!-- 頁尾 -->
+		<footer id="simple-footer">
+			<div>© 2026 圖形理論期末專題小組 ｜ 資料來源：<a href="https://github.com/NYU-MLDA/OpenABC" target="_blank">OpenABC-D Dataset</a></div>
+		</footer>
+	</div>
+
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.scrolly.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
+	<script src="assets/js/math-init.js"></script>
+</body>
+</html>

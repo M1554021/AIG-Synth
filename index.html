@@ -1,0 +1,413 @@
+<!DOCTYPE HTML>
+<!--
+	Based on Stellar by HTML5 UP (html5up.net | @ajlkn)
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="zh-Hant">
+	<head>
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<script src="assets/js/math-init.js"></script>
+		<script id="MathJax-script" async src="https://jsdelivr.net"></script>
+
+		<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+		<title>AIG-Synth｜電路圖結構與邏輯合成效果分析</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+
+		<!-- 載入思源黑體與等寬字體 -->
+		<link rel="preconnect" href="https://googleapis.com">
+		<link rel="preconnect" href="https://gstatic.com" crossorigin>
+		<link href="https://googleapis.com" rel="stylesheet">
+		</style>
+	</head>
+	<body>
+
+		<!-- 頂部固定導覽列 -->
+		<nav id="top-navbar">
+			<a href="index.html" class="brand">AIG-Synth.graph</a>
+			<ul>
+				<li><a href="index.html">研究問題</a></li>
+				<li><a href="methods.html">研究方法</a></li>
+				<li><a href="results.html">實驗結果</a></li>
+				<li><a href="team.html">團隊成員</a></li>
+				<li>
+					<a href="https://github.com" target="_blank" class="nav-github-link" title="檢視 GitHub 原始碼">
+						<img src="images/github.webp" alt="GitHub" class="nav-github-icon" />
+						<span>GitHub</span>
+					</a>
+				</li>
+			</ul>
+		</nav>
+
+		<!-- 主內容容器 -->
+			<div class="container-box">
+
+					<!-- 1. HERO 區：左文＋單排極簡數據列，右側為 AIG 圖轉換互動視覺主圖（移除 KEY FINDING 劇透） -->
+						<section class="hero-section">
+							<div class="hero-left">
+								<div class="badge-tag">圖形理論（Graph Theory）｜ 期末專題</div>
+								<h1>AIG-Synth</h1>
+								<p class="hero-sub">電路圖拓撲結構與邏輯合成效果之實證分析</p>
+
+								<p class="hero-text">
+									探討為何相同的邏輯合成最佳化操作，在不同電路上效果差異極大？本研究從 OpenABC-D 資料集萃取有向無環圖（AIG）拓撲特徵，以統計檢定驗證圖結構對最佳化幅度的解釋力與跨電路預測邊界。
+								</p>
+
+								<!-- 單排極簡數據列（取代原本佔滿右半邊的 2x2 大面板） -->
+								<div class="hero-inline-metrics">
+									<div class="hm-item">
+										<div class="metric-val">27</div>
+										<div class="metric-name">基準電路 (IPs)</div>
+									</div>
+									<div class="hm-item">
+										<div class="metric-val">1,500</div>
+										<div class="metric-name">隨機合成序列</div>
+									</div>
+									<div class="hm-item">
+										<div class="metric-val">19</div>
+										<div class="metric-name">AIG 圖結構特徵</div>
+									</div>
+									<div class="hm-item">
+										<div class="metric-val">7 種</div>
+										<div class="metric-name">ABC 邏輯算子</div>
+									</div>
+								</div>
+
+								<div class="hero-actions">
+									<!-- 1. 主按鈕：深海藍漸層＋微外發光＋動態向右箭頭 -->
+									<a href="results.html" class="btn-primary">
+										<span>查看實驗結果</span>
+										<svg class="icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+											<path d="M5 12h14M13 6l6 6-6 6"/>
+										</svg>
+									</a>
+
+									<!-- 2. 次按鈕：半透明玻璃細邊框 -->
+									<a href="methods.html" class="btn-secondary">
+										<span>研究方法與設計</span>
+									</a>
+
+									<!-- 3. 外部連結：去框化純文字＋外連圖示 -->
+									<a href="https://arxiv.org/html/2110.11292v1" target="_blank" class="btn-ghost">
+										<span>OpenABC-D 論文</span>
+										<svg class="icon-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+											<path d="M7 17L17 7M7 7h10v10"/>
+										</svg>
+									</a>
+								</div>
+							</div>
+
+							<!-- 右側視覺主圖：AIG 邏輯圖轉換拓撲示意圖 (SVG) -->
+							<div class="hero-visual-stage">
+								<div class="svg-stage-header">
+									<span class="mini-kicker" style="margin:0;">AIG GRAPH TRANSFORMATION</span>
+									<span class="svg-caption">局部子圖等價替換：減少 AND 節點並維持布林功能不變</span>
+								</div>
+											<svg viewBox="0 0 540 270" class="aig-hero-svg" role="img" aria-label="AIG 圖結構轉換示意圖">
+												<defs>
+													<marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+														<path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+													</marker>
+													<marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+														<path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+													</marker>
+												</defs>
+
+												<!-- 左半邊：INITIAL GRAPH G0 -->
+												<text x="115" y="24" fill="#8b949e" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="700">INITIAL GRAPH G₀ (5 NODES)</text>
+
+												<!-- 靜態底線 -->
+												<line x1="53" y1="78" x2="100" y2="95" stroke="#30363d" stroke-width="2"/>
+												<line x1="53" y1="132" x2="100" y2="106" stroke="#30363d" stroke-width="2"/>
+												<line x1="53" y1="138" x2="100" y2="164" stroke="#30363d" stroke-width="2"/>
+												<line x1="53" y1="191" x2="100" y2="174" class="svg-inv-edge" stroke="#58a6ff" stroke-width="2" stroke-dasharray="4 3"/>
+												<line x1="130" y1="104" x2="180" y2="128" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+												<line x1="130" y1="166" x2="180" y2="142" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+												<!-- 階段 1 (0.0s–1.2s)：亮藍色訊號脈衝流向 AND 再匯入 PO -->
+												<path d="M 53 78 L 100 95 M 53 132 L 100 106 M 53 138 L 100 164 M 53 191 L 100 174" class="svg-pulse-in" fill="none" stroke="#79c0ff" stroke-width="2.5" stroke-linecap="round"/>
+												<path d="M 130 104 L 178 127 M 130 166 L 178 143" class="svg-pulse-out" fill="none" stroke="#79c0ff" stroke-width="2.5" stroke-linecap="round"/>
+
+												<!-- 反相器圓點 -->
+												<circle cx="75" cy="183" r="4.5" class="svg-inv-dot" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+
+												<!-- PI 節點 -->
+												<circle cx="40" cy="75" r="13" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+												<text x="40" y="79" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono" text-anchor="middle">x₁</text>
+												<circle cx="40" cy="135" r="13" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+												<text x="40" y="139" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono" text-anchor="middle">x₂</text>
+												<circle cx="40" cy="195" r="13" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+												<text x="40" y="199" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono" text-anchor="middle">x₃</text>
+
+												<!-- AND & PO 節點 -->
+												<circle cx="115" cy="100" r="15" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+												<text x="115" y="104" fill="#f0f6fc" font-size="11" font-family="JetBrains Mono" text-anchor="middle">&amp;</text>
+												<circle cx="115" cy="170" r="15" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+												<text x="115" y="174" fill="#f0f6fc" font-size="11" font-family="JetBrains Mono" text-anchor="middle">&amp;</text>
+												<circle cx="195" cy="135" r="16" fill="rgba(56,139,253,0.16)" stroke="#58a6ff" stroke-width="2"/>
+												<text x="195" y="139" fill="#58a6ff" font-size="11" font-family="JetBrains Mono" text-anchor="middle" font-weight="700">PO</text>
+
+												<!-- 階段 2 (1.2s–2.0s)：中間算子 rewrite -z 呼吸發光與向右流動光波 -->
+												<g class="svg-op-pill">
+													<rect x="232" y="103" width="70" height="22" rx="11" fill="rgba(46,160,67,0.16)" stroke="#3fb950" stroke-width="1.2"/>
+													<text x="267" y="117" fill="#3fb950" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle" font-weight="700">rewrite -z</text>
+												</g>
+												<line x1="230" y1="135" x2="302" y2="135" stroke="#2ea043" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+												<line x1="230" y1="135" x2="298" y2="135" class="svg-op-wave" stroke="#7ee787" stroke-width="3" stroke-linecap="round"/>
+
+												<!-- 階段 3 (2.0s–3.2s)：右側 OPTIMIZED G' 點亮與擴散波紋 -->
+												<text x="425" y="24" class="svg-opt-title" fill="#3fb950" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="700">OPTIMIZED G' (3 NODES)</text>
+
+												<!-- 擴散波紋圈 (Ripple) -->
+												<circle cx="420" cy="135" r="15" class="svg-ripple" fill="none" stroke="#3fb950" stroke-width="1.8"/>
+												<circle cx="498" cy="135" r="16" class="svg-ripple svg-ripple-delay" fill="none" stroke="#3fb950" stroke-width="1.8"/>
+
+												<!-- 右側連線 -->
+												<line x1="352" y1="99" x2="406" y2="128" stroke="#30363d" stroke-width="2"/>
+												<line x1="352" y1="171" x2="406" y2="142" stroke="#30363d" stroke-width="2"/>
+												<line x1="435" y1="135" x2="480" y2="135" stroke="#2ea043" stroke-width="2" marker-end="url(#arrow-teal)"/>
+												<path d="M 352 99 L 406 128 M 352 171 L 406 142 M 435 135 L 478 135" class="svg-opt-lines" fill="none" stroke="#56d364" stroke-width="2.5" stroke-linecap="round"/>
+
+												<!-- 右側節點 -->
+												<circle cx="340" cy="95" r="13" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+												<text x="340" y="99" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono" text-anchor="middle">x₁</text>
+												<circle cx="340" cy="175" r="13" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+												<text x="340" y="179" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono" text-anchor="middle">x₃</text>
+
+												<circle cx="420" cy="135" r="15" class="svg-opt-node" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+												<text x="420" y="139" fill="#f0f6fc" font-size="11" font-family="JetBrains Mono" text-anchor="middle">&amp;</text>
+												<circle cx="498" cy="135" r="16" class="svg-opt-node" fill="rgba(46,160,67,0.16)" stroke="#3fb950" stroke-width="2"/>
+												<text x="498" y="139" fill="#3fb950" font-size="11" font-family="JetBrains Mono" text-anchor="middle" font-weight="700">PO</text>
+
+												<!-- 底部圖例說明 -->
+												<text x="270" y="248" fill="#8b949e" font-size="11" font-family="Source Sans Pro, Noto Sans TC" text-anchor="middle">
+													相同最佳化序列在不同電路上的節點縮減幅度落差極大 — 這正是本研究的核心問題
+												</text>
+											</svg>
+
+							</div>
+						</section>
+
+						<!-- 2. PROBLEM & HYPOTHESES：48px 91.5x 視覺爆點 + 精準比例長條圖 + 青綠方法語意色 -->
+						<section class="sec-block">
+							<div class="sec-label">PROBLEM &amp; HYPOTHESES</div>
+							<h2 class="sec-title">核心研究問題與雙層級假設</h2>
+							<p class="sec-desc">將電路轉為 AIG 圖結構，驗證「初始拓撲特徵」能否解釋並預測最佳化潛力</p>
+
+							<!-- 模組 A：Core Question（左側 48px 爆點大字 ＋ 右側精準比例長條對比） -->
+							<div class="cq-split-box">
+								<div class="cq-left">
+									<span class="mini-kicker">CORE QUESTION</span>
+									<h3 class="card-h3">相同最佳化序列，為何不同電路的效益落差如此懸殊？</h3>
+									<div class="hero-stat-callout">
+										<span class="big-915x">91.5×</span>
+										<span class="big-stat-label">跨電路效益變異倍數<br><small>電路間變異 ÷ 同一電路內序列變異</small></span>
+									</div>
+								</div>
+
+								<div class="cq-right">
+									<div class="contrast-bar-group">
+										<!-- vga_lcd：嚴格按 1.6 / 42.9 = 3.7% 比例繪製極短 6px 灰點 -->
+										<div class="cbar-row">
+											<div class="cbar-label">
+												<code>vga_lcd</code>
+												<span>最低化簡電路</span>
+											</div>
+											<div class="cbar-track">
+												<div class="cbar-fill muted" style="width: 6px;"></div>
+											</div>
+											<div class="cbar-val muted">−1.6%</div>
+										</div>
+
+										<!-- mem_ctrl：拉滿整條亮藍色進度條（100%） -->
+										<div class="cbar-row">
+											<div class="cbar-label">
+												<code>mem_ctrl</code>
+												<span>最高化簡電路</span>
+											</div>
+											<div class="cbar-track">
+												<div class="cbar-fill primary" style="width: 100%;"></div>
+											</div>
+											<div class="cbar-val primary">−42.9%</div>
+										</div>
+									</div>
+									<div class="cbar-footnote">皆執行完全相同的 1,500 條隨機合成序列（每條 20 步操作）</div>
+								</div>
+							</div>
+
+							<!-- 模組 B：H1 與 H2 雙層級假設（青綠色功能語意突顯統計驗證方法） -->
+							<div class="hypo-stack">
+								<!-- H1 卡片 -->
+								<div class="hypo-split-card">
+									<div class="hypo-left">
+										<div class="hypo-title-line">
+											<span class="h-badge method-tone">H1</span>
+											<div>
+												<span class="mini-kicker">CIRCUIT-LEVEL</span>
+												<h3 class="card-h3">電路層級關聯與預測</h3>
+											</div>
+										</div>
+										<ul class="clean-bullets">
+											<li>驗證深度、層寬與輸出層級（<code>po_mean_level</code>）和整體化簡幅度的關聯。</li>
+											<li>測試留一法（LOO）脊迴歸對未見過新電路的預測極限。</li>
+										</ul>
+									</div>
+
+									<div class="hypo-right">
+										<div class="pipeline-track">
+											<div class="p-box">
+												<span class="mini-kicker">INPUT (X)</span>
+												<div class="p-text">19 項圖拓撲特徵</div>
+											</div>
+
+											<div class="p-connector method-tone">
+												<span class="p-pill">Spearman ρ / 脊迴歸</span>
+												<div class="p-line"></div>
+											</div>
+
+											<div class="p-box">
+												<span class="mini-kicker">OUTPUT (Y)</span>
+												<div class="p-text">27 電路平均減少率</div>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- H2 卡片 -->
+								<div class="hypo-split-card">
+									<div class="hypo-left">
+										<div class="hypo-title-line">
+											<span class="h-badge method-tone">H2</span>
+											<div>
+												<span class="mini-kicker">OPERATION-LEVEL</span>
+												<h3 class="card-h3">操作層級圖結構敏感度</h3>
+											</div>
+										</div>
+										<ul class="clean-bullets">
+											<li>拆解單一轉換算子（如 <code>resub -z</code>、<code>refactor -z</code>）的邊際效應。</li>
+											<li>透過 Benjamini-Hochberg 校正篩選顯著的特徵與操作組合。</li>
+										</ul>
+									</div>
+
+									<div class="hypo-right">
+										<div class="pipeline-track">
+											<div class="p-box">
+												<span class="mini-kicker">CONTROL</span>
+												<div class="p-text">7 種操作 × 19 特徵</div>
+											</div>
+
+											<div class="p-connector method-tone">
+												<span class="p-pill">5,000 次置換檢定</span>
+												<div class="p-line"></div>
+											</div>
+
+											<div class="p-box">
+												<span class="mini-kicker">4 PPA METRICS</span>
+												<div class="ppa-chips">
+													<span>節點</span>
+													<span>層數</span>
+													<span>面積</span>
+													<span>延遲</span>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<!-- 3. TERMINOLOGY & DEFINITIONS：中性白灰基礎結構色 + 懸停顯示變數名之極簡膠囊特徵列 -->
+						<section class="sec-block" style="border-bottom: none; padding-bottom: 1.5rem;">
+							<div class="sec-label">TERMINOLOGY &amp; DEFINITIONS</div>
+							<h2 class="sec-title">核心術語與圖論定義</h2>
+							<p class="sec-desc">從電路圖資料結構、轉換算子到量化指標的完整定義鏈</p>
+
+							<!-- 四步驟因果流程寬卡（中性白灰結構色） -->
+							<div class="term-flow-card">
+								<div class="term-flow-grid">
+									<div class="tf-step">
+										<div class="tf-head">
+											<span class="mini-kicker neutral-label">STEP 01 ｜ INPUT GRAPH</span>
+											<h3 class="card-h3">AIG 有向無環圖</h3>
+										</div>
+										<div class="tf-math neutral-math">\(G = (V, E)\)</div>
+										<p class="body-p">
+											頂點含 PI、PO 與雙輸入 AND 閘；有向邊具 NOT 反相屬性，為現代邏輯合成的標準資料結構。
+										</p>
+									</div>
+
+									<div class="tf-step">
+										<div class="tf-head">
+											<span class="mini-kicker neutral-label">STEP 02 ｜ OPERATORS</span>
+											<h3 class="card-h3">7 種合成操作</h3>
+										</div>
+										<div class="tf-ops">
+											<code>refactor</code> <code>refactor-z</code> <code>rewrite</code> <code>rewrite-z</code> <code>resub</code> <code>resub-z</code> <code>balance</code>
+										</div>
+										<p class="body-p">
+											針對 AIG 局部子圖進行結構重組或節點等價替換的圖轉換算子。
+										</p>
+									</div>
+
+									<div class="tf-step">
+										<div class="tf-head">
+											<span class="mini-kicker neutral-label">STEP 03 ｜ RECIPE</span>
+											<h3 class="card-h3">20 步合成序列</h3>
+										</div>
+										<div class="tf-math neutral-math">\(f_{20} \circ \dots \circ f_1(G_0)\)</div>
+										<p class="body-p">
+											針對每個基準電路獨立隨機採樣並執行 <strong>1,500 條</strong>最佳化指令序列。
+										</p>
+									</div>
+
+									<div class="tf-step">
+										<div class="tf-head">
+											<span class="mini-kicker neutral-label">STEP 04 ｜ METRIC</span>
+											<h3 class="card-h3">節點數減少率</h3>
+										</div>
+										<div class="tf-math neutral-math">\(1 - \dfrac{|V_{\text{AND}}(G_{\text{final}})|}{N_{\text{orig}}}\)</div>
+										<p class="body-p">
+											分母 \(N_{\text{orig}}\) 採官方 <code>origAIGNodesDict</code> 紀錄，消除規模差異並衡量相對化簡幅度。
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<!-- 極簡無框五大類特徵膠囊（滑鼠移過顯示英文變數名稱） -->
+							<div class="feature-pill-bar">
+								<div class="fp-title-row">
+									<span class="fp-heading">初始圖結構特徵（19 項）</span>
+									<span class="fp-hint">滑鼠移至分類標籤可檢視對應特徵變數名稱</span>
+								</div>
+								<div class="fp-pills-wrap">
+									<span class="fp-pill" title="包含變數：n_and, n_pi, n_po, n_edges"><strong>01</strong> 規模指標（節點 / 邊數）</span>
+									<span class="fp-pill" title="包含變數：depth（最長關鍵路徑邏輯層級數）"><strong>02</strong> 路徑深度（最長關鍵路徑）</span>
+									<span class="fp-pill" title="包含變數：max_level_width, mean_level_width, level_width_std"><strong>03</strong> 拓撲層寬（平行度分佈）</span>
+									<span class="fp-pill" title="包含變數：fanout_mean, fanout_max, fanout_std, fanout1_ratio, fanout4_ratio"><strong>04</strong> 節點連結（出度 Fanout）</span>
+									<span class="fp-pill" title="包含變數：inv_edge_ratio, and_inv0/1/2_ratio, po_mean_level"><strong>05</strong> 結構特性（反相邊 / 匯點層級）</span>
+								</div>
+							</div>
+
+							<!-- 頁面底部導覽按鈕 -->
+							<div class="chapter-nav-wrapper only-next">
+								<a href="methods.html" class="chapter-card">
+									<div class="chapter-text">
+										<span class="chapter-label">NEXT CHAPTER</span>
+										<span class="chapter-title">研究方法與對照實驗設計</span>
+									</div>
+									<div class="chapter-icon-circle">
+										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+									</div>
+								</a>
+							</div>
+						</section>
+					</div>
+			</section>
+		<!-- 頁尾 -->
+		<footer id="simple-footer">
+			<div>© 2026 圖形理論期末專題小組 ｜ 資料來源：<a href="https://github.com/NYU-MLDA/OpenABC" target="_blank">OpenABC-D Dataset</a></div>
+		</footer>
+	</body>
+</html>

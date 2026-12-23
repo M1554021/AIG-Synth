@@ -1,0 +1,422 @@
+<!DOCTYPE HTML>
+<!--
+	Based on Stellar by HTML5 UP (html5up.net | @ajlkn)
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="zh-Hant">
+	<head>
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<script src="assets/js/math-init.js"></script>
+		<script id="MathJax-script" async src="https://jsdelivr.net"></script>
+
+		<title>研究方法與實驗設計｜AIG-Synth</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+
+		<!-- 載入思源黑體與等寬字體 -->
+		<link rel="preconnect" href="https://googleapis.com">
+		<link rel="preconnect" href="https://gstatic.com" crossorigin>
+		<link href="https://googleapis.com" rel="stylesheet">
+		</style>
+	</head>
+	<body>
+
+		<!-- 頂部固定導覽列 -->
+		<nav id="top-navbar">
+			<a href="index.html" class="brand">AIG-Synth.graph</a>
+			<ul>
+				<li><a href="index.html">研究問題</a></li>
+				<li><a href="methods.html">研究方法</a></li>
+				<li><a href="results.html">實驗結果</a></li>
+				<li><a href="team.html">團隊成員</a></li>
+				<li>
+					<a href="https://github.com" target="_blank" class="nav-github-link" title="檢視 GitHub 原始碼">
+						<img src="images/github.webp" alt="GitHub" class="nav-github-icon" />
+						<span>GitHub</span>
+					</a>
+				</li>
+			</ul>
+		</nav>
+
+		<!-- 主內容容器 -->
+			<div class="container-box">
+
+				<div class="page-header">
+					<div class="sec-label">METHODOLOGY &amp; PIPELINE</div>
+					<h1>研究方法與對照實驗設計</h1>
+					<p>建立跨電路公平比較基準，並從「電路整體」與「單一操作」雙層級設計統計檢定</p>
+				</div>
+
+				<!-- 1. 比較基準與 AIG 圖特徵：無框 3 欄重點列 -->
+				<section class="sec-block">
+					<div class="sec-label">BASELINE &amp; GRAPH FEATURES</div>
+					<h2 class="sec-title">跨電路比較基準與 AIG 拓撲建模</h2>
+					<p class="sec-desc">解決原始 z 分數無法跨電路比較的限制，確立標準化指標與有向無環圖模型</p>
+
+					<div class="baseline-strip-grid">
+						<div class="b-strip-item">
+							<span class="mini-kicker">01 ｜ CIRCUIT BASELINE</span>
+							<h3 class="card-h3">節點數減少率（消弭規模差異）</h3>
+							<p class="body-p">
+								OpenABC-D 內附 label 僅為單一電路內 z 分數，無法跨電路比較；本研究改採 <code>1 − 合成後 ÷ 合成前</code>（分母採官方 <code>origAIGNodesDict</code>）衡量相對化簡幅度。
+							</p>
+						</div>
+
+						<div class="b-strip-item">
+							<span class="mini-kicker">02 ｜ OPERATION BASELINE</span>
+							<h3 class="card-h3">電路內 Z-score 標準化</h3>
+							<p class="body-p">
+								先在每個基準電路內部將四項目標（節點、深度、面積、延遲）減平均除以標準差，再估計每多執行一次特定操作的標準化邊際係數（<strong>β</strong>）。
+							</p>
+						</div>
+
+						<div class="b-strip-item">
+							<span class="mini-kicker">03 ｜ DAG REPRESENTATION</span>
+							<h3 class="card-h3">AIG 有向無環圖 19 項特徵</h3>
+							<p class="body-p">
+								使用 <code>networkx</code> 將電路轉為 DAG（頂點為雙輸入 AND 閘、邊具 NOT 反相屬性），萃取規模、關鍵路徑深度、層寬、扇出與匯點層級（<code>po_mean_level</code>）。
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- 2. 兩組對照實驗設計：雙欄對照比較表（純淨 Unicode 符號，零 LaTeX 破綻） -->
+				<section class="sec-block">
+					<div class="sec-label">CONTROLLED EXPERIMENTS</div>
+					<h2 class="sec-title">雙層級對照實驗設計</h2>
+					<p class="sec-desc">明確界定控制變因、改變變因與統計檢定方法，避免無目的之參數搜尋</p>
+
+					<div class="exp-table-wrap">
+						<table class="exp-compare-table">
+							<thead>
+								<tr>
+									<th style="width: 18%;">實驗維度</th>
+									<th style="width: 41%;">
+										<span class="tbl-badge blue">EXPERIMENT A</span> 對照實驗一：電路層級關聯（Circuit-Level）
+									</th>
+									<th style="width: 41%;">
+										<span class="tbl-badge green">EXPERIMENT B</span> 對照實驗二：操作層級敏感度（Operation-Level）
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><strong>固定變因</strong></td>
+									<td>固定每個電路執行相同規模的 <strong>1,500 條隨機序列</strong>（每條 20 步）之平均表現。</td>
+									<td>控制單一基準電路進行<strong>電路內部標準化</strong>，並對照官網 <code>pickleStatsForML.py</code> 確認四項評估目標。</td>
+								</tr>
+								<tr>
+									<td><strong>改變變因</strong></td>
+									<td>檢驗 <strong>27 個基準電路</strong>各自不同的 <strong>19 項初始圖拓撲特徵</strong>。</td>
+									<td>分析 <strong>7 種合成操作</strong>（<code>refactor</code>、<code>rewrite</code>、<code>resub</code>、<code>balance</code> 等）各自的使用頻率效應（<strong>β</strong>）。</td>
+								</tr>
+								<tr>
+									<td><strong>評估指標</strong></td>
+									<td>電路整體平均節點減少率（%）。</td>
+									<td>技術映射後<strong>面積、節點數、邏輯層數、延遲</strong>四項標準化效應。</td>
+								</tr>
+								<tr>
+									<td><strong>統計檢定與驗證</strong></td>
+									<td>
+										計算 <strong>Spearman 等級相關（ρ）</strong>與扣除規模（<code>n_and</code>）後的偏相關，並以<strong>留一電路法（LOO）脊迴歸</strong>測試跨電路泛化力（<strong>R²</strong>）。
+									</td>
+									<td>
+										採用 Bonferroni 與 <strong>Benjamini-Hochberg（BH q &lt; 0.1）</strong>多重校正，並執行 <strong>5,000 次置換檢定</strong>排除隨機巧合。
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<!-- 3. 分析管線與重現指令：緊湊型 macOS 極簡終端機 + 底線分頁 + 透明 Copy Icon 按鈕 -->
+				<section class="sec-block" style="border-bottom: none; padding-bottom: 1.5rem;">
+					<div class="sec-label">REPRODUCIBILITY &amp; PIPELINE</div>
+					<h2 class="sec-title">分析管線與重現指令</h2>
+					<p class="sec-desc">所有分析腳本皆可於本地 Python 環境重現</p>
+					<!-- 步驟導引列（中文說明移出黑框，底線頁籤預設開啟核心 Step 03） -->
+						<div class="pipeline-header">
+							<div class="pipeline-tabs">
+								<button type="button" class="tab-btn active" onclick="switchTab(0, this)">01 環境建置</button>
+								<button type="button" class="tab-btn" onclick="switchTab(1, this)">02 特徵萃取</button>
+								<button type="button" class="tab-btn" onclick="switchTab(2, this)">03 統計檢定（核心）</button>
+							</div>
+							<p id="step-desc" class="step-desc">步驟說明：於專案根目錄啟動虛擬環境，並安裝數值計算與圖論建模套件。</p>
+						</div>
+
+						<!-- 極簡終端機黑框（只放純 $ 指令，貼齊左側零縮排） -->
+						<div class="clean-term-box">
+							<div class="clean-term-topbar">
+								<div class="window-dots">
+									<span class="dot red"></span>
+									<span class="dot yellow"></span>
+									<span class="dot green"></span>
+									<span class="terminal-path">PowerShell — ~/AIG-Synth.graph</span>
+								</div>
+								<button type="button" class="copy-btn" onclick="copyCode(this)">
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+										<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+									</svg>
+									<span>Copy</span>
+								</button>
+							</div>
+
+						<pre class="clean-term-code"><code id="code-content"><span class="prompt">$</span> .venv\Scripts\activate
+						<span class="prompt">$</span> pip install numpy pandas scipy matplotlib networkx torch</code></pre>
+						</div>
+
+						<style>
+							.pipeline-header {
+								margin-bottom: 14px;
+							}
+							.pipeline-tabs {
+								display: flex;
+								flex-wrap: wrap;
+								gap: 24px;
+								border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+								margin-bottom: 10px;
+							}
+							/* 覆寫 main.css 預設 button 樣式，確保文字垂直置中且無多餘灰框 */
+							.pipeline-tabs .tab-btn {
+								display: inline-flex !important;
+								align-items: center !important;
+								height: auto !important;
+								line-height: 1.4 !important;
+								background: transparent !important;
+								border: none !important;
+								border-bottom: 2px solid transparent !important;
+								border-radius: 0 !important;
+								box-shadow: none !important;
+								padding: 10px 4px !important;
+								margin-bottom: -1px !important;
+								color: #8b949e !important;
+								font-size: 14px !important;
+								font-weight: 500 !important;
+								letter-spacing: 0 !important;
+								text-transform: none !important;
+								cursor: pointer;
+								transition: all 0.2s;
+							}
+							.pipeline-tabs .tab-btn:hover {
+								color: #e6edf3 !important;
+							}
+							.pipeline-tabs .tab-btn.active {
+								color: #58a6ff !important;
+								border-bottom-color: #58a6ff !important;
+								font-weight: 700 !important;
+							}
+							.step-desc {
+								margin: 0 !important;
+								font-size: 14px !important;
+								color: #9ca3af !important;
+							}
+
+							/* 終端機本體 */
+							.clean-term-box {
+								background: #0d1117;
+								border: 1px solid rgba(255, 255, 255, 0.08);
+								border-radius: 10px;
+								overflow: hidden;
+								margin-bottom: 1.2rem;
+							}
+							.clean-term-topbar {
+								display: flex;
+								justify-content: space-between;
+								align-items: center;
+								padding: 10px 16px;
+								background: rgba(255, 255, 255, 0.02);
+								border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+							}
+							.window-dots {
+								display: flex;
+								align-items: center;
+								gap: 6px;
+							}
+							.dot {
+								width: 10px;
+								height: 10px;
+								border-radius: 50%;
+							}
+							.dot.red { background: #ff5f56; }
+							.dot.yellow { background: #ffbd2e; }
+							.dot.green { background: #27c93f; }
+							.terminal-path {
+								margin-left: 8px;
+								font-family: 'JetBrains Mono', monospace;
+								font-size: 12px;
+								color: #6e7681;
+							}
+
+							/* 右上角 Copy 按鈕（覆寫 main.css 預設 button 高度與大寫轉換） */
+							.clean-term-topbar .copy-btn {
+								display: inline-flex !important;
+								align-items: center !important;
+								gap: 6px !important;
+								height: auto !important;
+								padding: 6px 11px !important;
+								background: rgba(255, 255, 255, 0.05) !important;
+								border: 1px solid rgba(255, 255, 255, 0.12) !important;
+								border-radius: 6px !important;
+								box-shadow: none !important;
+								color: #c9d1d9 !important;
+								font-family: 'JetBrains Mono', monospace !important;
+								font-size: 12px !important;
+								font-weight: 500 !important;
+								line-height: 1 !important;
+								letter-spacing: 0 !important;
+								text-transform: none !important;
+								cursor: pointer;
+							}
+							.clean-term-topbar .copy-btn:hover {
+								background: rgba(255, 255, 255, 0.12) !important;
+								border-color: #58a6ff !important;
+								color: #ffffff !important;
+							}
+
+							/* 緊湊純指令區（移除 custom.css 對 code 的底色與邊框覆寫） */
+							.clean-term-code {
+								margin: 0 !important;
+								padding: 16px 20px !important;
+								background: transparent !important;
+								overflow-x: auto;
+							}
+							.clean-term-code code {
+								display: block !important;
+								background: transparent !important;
+								border: none !important;
+								padding: 0 !important;
+								font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+								font-size: 14px !important;
+								line-height: 1.85 !important;
+								color: #e6edf3 !important;
+							}
+							.prompt {
+								color: #58a6ff;
+								user-select: none;
+								margin-right: 8px;
+							}
+						</style>
+
+						<script>
+							const pipelineSteps = [
+								{
+									desc: "步驟說明：於專案根目錄啟動虛擬環境，並安裝數值計算與圖論建模套件。",
+									code: `<span class="prompt">$</span> .venv\\Scripts\\activate\n<span class="prompt">$</span> pip install numpy pandas scipy matplotlib networkx torch`
+								},
+								{
+									desc: "步驟說明：將 27 個原始電路設計轉換為 networkx 圖物件，並萃取 19 項初始拓撲特徵。",
+									code: `<span class="prompt">$</span> python load_designs.py\n<span class="prompt">$</span> python extract_features.py`
+								},
+								{
+									desc: "步驟說明：依序執行雙層級統計檢定、5,000 次置換穩定性驗證與異常電路（mem_ctrl）排除測試（順序不可顛倒）。",
+									code: `<span class="prompt">$</span> python analyze.py\n<span class="prompt">$</span> python analyze_ops.py\n<span class="prompt">$</span> python robust_check.py\n<span class="prompt">$</span> python check_node_area.py`
+								}
+							];
+
+							function switchTab(index, btn) {
+								document.querySelectorAll('.pipeline-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+								btn.classList.add('active');
+								document.getElementById('step-desc').textContent = pipelineSteps[index].desc;
+								document.getElementById('code-content').innerHTML = pipelineSteps[index].code;
+							}
+
+							function copyCode(btn) {
+								const text = document.getElementById('code-content').innerText.replace(/^\$\s/gm, '');
+								navigator.clipboard.writeText(text).then(() => {
+									const span = btn.querySelector('span');
+									span.textContent = 'Copied!';
+									btn.style.borderColor = '#3fb950';
+									btn.style.color = '#3fb950';
+									setTimeout(() => {
+										span.textContent = 'Copy';
+										btn.style.borderColor = '';
+										btn.style.color = '';
+									}, 1500);
+								});
+							}
+						</script>
+
+					<!-- 4. 無框 3 欄式摺疊腳本清單（拔掉實心格線與灰色藥丸框） -->
+					<details class="script-accordion">
+						<summary class="script-summary">
+							<span>查看完整專案程式架構與資料流向清單（6 支核心腳本）</span>
+							<span class="acc-hint">點擊展開明細</span>
+						</summary>
+						<div class="clean-script-wrap">
+							<table class="clean-script-table">
+								<thead>
+									<tr>
+										<th style="width: 24%;">程式檔案</th>
+										<th style="width: 40%;">核心功能用途</th>
+										<th style="width: 36%;">資料流向（Input → Output）</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="mono-file">load_designs.py</td>
+										<td>將 27 個原始設計轉換為 networkx 圖物件</td>
+										<td class="mono-io">design_graphs.pt <span class="io-arr">→</span> graphs\</td>
+									</tr>
+									<tr>
+										<td class="mono-file">extract_features.py</td>
+										<td>從電路圖萃取 19 項拓撲結構特徵</td>
+										<td class="mono-io">graphs\ <span class="io-arr">→</span> features.csv</td>
+									</tr>
+									<tr>
+										<td class="mono-file">analyze.py</td>
+										<td>電路層級：特徵相關分析與 LOO 脊迴歸預測</td>
+										<td class="mono-io">features.csv <span class="io-arr">→</span> results\ CSV 與圖表</td>
+									</tr>
+									<tr>
+										<td class="mono-file">analyze_ops.py</td>
+										<td>操作層級：標準化效應估計與多重比較校正</td>
+										<td class="mono-io">features.csv <span class="io-arr">→</span> beta_*.csv, heatmap_*.png</td>
+									</tr>
+									<tr>
+										<td class="mono-file">robust_check.py</td>
+										<td>穩健性檢定：5,000 次置換檢定、留一範圍與偏相關</td>
+										<td class="mono-io">beta_*.csv <span class="io-arr">→</span> robust_*.png / CSV</td>
+									</tr>
+									<tr>
+										<td class="mono-file">check_mem.py / check_node_area.py</td>
+										<td>異常排錯（驗證 mem_ctrl 節點數差異與面積關聯）</td>
+										<td class="mono-io">features.csv, beta_*.csv <span class="io-arr">→</span> 終端機統計驗證</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</details>
+
+					<!-- 頁面底部導覽按鈕 -->
+					<div class="chapter-nav-wrapper">
+						<a href="index.html" class="chapter-card prev">
+							<div class="chapter-icon-circle">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+							</div>
+							<div class="chapter-text">
+								<span class="chapter-label">PREVIOUS CHAPTER</span>
+								<span class="chapter-title">研究問題與圖論定義</span>
+							</div>
+						</a>
+						<a href="results.html" class="chapter-card">
+							<div class="chapter-text">
+								<span class="chapter-label">NEXT CHAPTER</span>
+								<span class="chapter-title">實驗結果與失敗分析</span>
+							</div>
+							<div class="chapter-icon-circle">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+							</div>
+						</a>
+					</div>
+				</section>
+
+			</div>
+		<!-- 頁尾 -->
+		<footer id="simple-footer">
+			<div>© 2026 圖形理論期末專題小組 ｜ 資料來源：<a href="https://github.com/NYU-MLDA/OpenABC" target="_blank">OpenABC-D Dataset</a></div>
+		</footer>
+	</body>
+</html>
