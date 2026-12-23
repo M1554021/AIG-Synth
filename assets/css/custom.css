@@ -1,0 +1,1725 @@
+/* =========================================================
+   AIG-Synth 全站共用深色工程樣式表 (assets/css/custom.css)
+   色彩規範：60% #0d1117 / 30% #161b22 灰階 / 10% #58a6ff 主色
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. 色彩變數與全站基礎設定 (60-30-10 Design System)
+   --------------------------------------------------------- */
+:root {
+	/* 60% 基底背景 */
+	--bg-main: #0d1117;
+	/* 30% 卡片與中性表面 */
+	--bg-card: #161b22;
+	--bg-elevated: #21262d;
+	--border-main: #30363d;
+	--border-subtle: #21262d;
+
+	/* 三階中性文字 */
+	--text-bright: #f0f6fc;
+	--text-main: #c9d1d9;
+	--text-muted: #8b949e;
+
+	/* 10% 主強調色：科技藍 */
+	--accent-primary: #58a6ff;
+	--accent-primary-soft: rgba(56, 139, 253, 0.12);
+	--accent-primary-border: rgba(56, 139, 253, 0.38);
+
+	/* 功能點綴色（方法論 / 懸停 / 警告） */
+	--accent-hover: #3fb950;
+	--accent-hover-btn: #238636;
+	--accent-warn: #f85149;
+
+	--font-sans: 'Source Sans Pro', 'Noto Sans TC', sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
+}
+
+body, #wrapper {
+	background-color: var(--bg-main) !important;
+	background-image: none !important;
+	color: var(--text-main) !important;
+	font-family: var(--font-sans) !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+h1, h2, h3, h4, strong {
+	color: var(--text-bright) !important;
+	font-family: var(--font-sans) !important;
+}
+
+p, li, td, th, a, button {
+	font-family: var(--font-sans) !important;
+}
+
+code, .mono {
+	font-family: var(--font-mono) !important;
+	background: var(--bg-elevated) !important;
+	border: 1px solid var(--border-main) !important;
+	color: var(--text-bright) !important;
+	padding: 0.15em 0.45em !important;
+	border-radius: 4px !important;
+	font-size: 0.9em;
+}
+
+/* 嚴格字級工具類 */
+.sec-title { font-size: 28px !important; line-height: 1.3 !important; margin-bottom: 0.4rem !important; }
+.card-h3 { font-size: 20px !important; font-weight: 700 !important; line-height: 1.4 !important; margin: 0 !important; color: var(--text-bright) !important; }
+.dash-h2 { font-size: 24px !important; font-weight: 700 !important; line-height: 1.35 !important; margin-bottom: 1.4rem !important; }
+.dash-h3 { font-size: 18px !important; font-weight: 700 !important; line-height: 1.45 !important; margin: 0 !important; color: var(--text-bright) !important; }
+.body-p, .clean-bullets li, .p-text, .dash-p, .dash-bullets li { font-size: 15px !important; line-height: 1.65 !important; }
+.mini-kicker {
+	display: block;
+	font-family: var(--font-mono) !important;
+	font-size: 12px !important;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+	margin-bottom: 0.25rem;
+}
+
+/* ---------------------------------------------------------
+   2. 全站版面框架（導覽列、容器、頁尾）
+   --------------------------------------------------------- */
+#top-navbar {
+	background-color: var(--bg-card);
+	border-bottom: 1px solid var(--border-main);
+	padding: 0.9rem 2rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+#top-navbar .brand {
+	font-weight: 700;
+	font-size: 1.15em;
+	color: var(--text-bright) !important;
+	text-decoration: none;
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	padding: 0 !important;
+}
+
+#top-navbar ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 1.5rem;
+}
+
+#top-navbar ul li a {
+	color: var(--text-muted);
+	text-decoration: none;
+	font-size: 0.95em;
+	border: none;
+	padding-bottom: 0.3rem;
+}
+
+#top-navbar ul li a:hover,
+#top-navbar ul li a.active {
+	color: var(--text-bright);
+	border-bottom: 2px solid var(--accent-primary);
+}
+
+.container-box {
+	max-width: 1360px;
+	margin: 0 auto;
+	padding: 3rem 2rem;
+}
+
+.page-header {
+	padding-bottom: 2.2rem;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-header h1 { font-size: 2.4em !important; margin-bottom: 0.3em !important; }
+.page-header p { font-size: 1.12em; color: var(--text-muted); margin: 0; }
+
+.sec-block {
+	padding: 2.8rem 0;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.sec-label {
+	font-family: var(--font-mono) !important;
+	font-size: 0.78em;
+	letter-spacing: 0.08em;
+	color: var(--accent-primary);
+	font-weight: 700;
+	margin-bottom: 0.3rem;
+}
+
+.sec-desc { color: var(--text-muted); margin-bottom: 1.8rem; }
+
+#simple-footer {
+	max-width: 1360px;
+	margin: 0 auto;
+	padding: 2rem;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	font-size: 0.88em;
+	color: var(--text-muted);
+	border-top: 1px solid var(--border-subtle);
+}
+
+#simple-footer a { color: var(--accent-primary); text-decoration: none; border: none; }
+
+/* ---------------------------------------------------------
+   3. 通用元件（卡片、懸停互動、按鈕、表格、列表）
+   --------------------------------------------------------- */
+.dark-card,
+.kpi-card,
+.member-card {
+	background: var(--bg-card);
+	border: 1px solid var(--border-main);
+	border-radius: 8px;
+}
+
+.dark-card { padding: 1.6rem; margin-bottom: 1.2rem; }
+.two-col-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.4rem; }
+
+.card-list {
+	margin: 0.6rem 0 0 1.2rem;
+	padding: 0;
+	color: var(--text-main);
+	line-height: 1.8;
+	font-size: 0.96em;
+}
+
+.card-list li { margin-bottom: 0.5rem; }
+.card-list a { color: var(--accent-primary); text-decoration: none; border-bottom: 1px dashed var(--accent-primary); }
+
+/* 按鈕 */
+.btn-group { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.btn-blue,
+.btn-dark,
+.btn-nav-page {
+	background-color: var(--bg-elevated) !important;
+	color: var(--text-main) !important;
+	border: 1px solid var(--border-main) !important;
+	border-radius: 6px;
+	text-decoration: none;
+	display: inline-block;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+.btn-blue { padding: 0.55rem 1.2rem; font-size: 0.95em; font-weight: 600; }
+.btn-dark { padding: 0.5rem 1.1rem; font-size: 0.92em; }
+.btn-nav-page { padding: 0.45rem 1rem; font-size: 0.9em; }
+
+.btn-blue:hover,
+.btn-dark:hover,
+.btn-nav-page:hover {
+	background-color: #1f6feb !important;
+	border-color: var(--accent-primary) !important;
+	color: #ffffff !important;
+}
+
+/* 表格 */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--bg-card) !important;
+	border: 1px solid var(--border-main) !important;
+	font-size: 0.95em;
+}
+
+table thead th {
+	background: var(--bg-elevated) !important;
+	color: var(--text-bright) !important;
+	border-bottom: 1px solid var(--border-main) !important;
+	padding: 0.8rem 1rem !important;
+	text-align: left;
+}
+
+table tbody td {
+	border-top: 1px solid var(--border-main) !important;
+	padding: 0.8rem 1rem !important;
+	color: var(--text-main) !important;
+	background: var(--bg-card) !important;
+}
+
+/* ---------------------------------------------------------
+   4. 首頁模組：Hero SVG 舞台、問題與假設、術語流程 (index.html)
+   --------------------------------------------------------- */
+.hero-section {
+	display: grid;
+	grid-template-columns: 1.05fr 1.15fr;
+	gap: 3rem;
+	align-items: center;
+	padding-bottom: 3rem;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-left { width: 100%; }
+
+.badge-tag {
+	display: inline-block;
+	background: var(--accent-primary-soft);
+	border: 1px solid var(--accent-primary-border);
+	color: var(--accent-primary);
+	padding: 0.25rem 0.75rem;
+	border-radius: 999px;
+	font-size: 0.85em;
+	margin-bottom: 0.9rem;
+	box-shadow: 0 4px 14px rgba(56, 139, 253, 0.16);
+	animation: floatBadge 3.2s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-4px); }
+}
+
+.hero-left h1 { font-size: 2.8em !important; margin-bottom: 0.2em !important; line-height: 1.2 !important; }
+.hero-sub { font-size: 1.3em !important; color: var(--text-muted) !important; margin-bottom: 1.2rem !important; }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-bottom: 1.4rem; font-size: 0.9em; }
+.pill-item { background: var(--bg-card); border: 1px solid var(--border-main); color: var(--text-main); padding: 0.25rem 0.75rem; border-radius: 6px; }
+.hero-text { font-size: 1.02em; line-height: 1.75; color: var(--text-main); margin-bottom: 1.8rem; }
+
+/* Hero 單排數據列 & SVG 舞台 */
+.hero-inline-metrics {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 0.9rem;
+	padding: 1.1rem 0;
+	margin-bottom: 1.6rem;
+	border-top: 1px solid var(--border-subtle);
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.metric-val { font-family: var(--font-mono); font-size: 2em; font-weight: 700; color: var(--accent-primary); line-height: 1.1; }
+.metric-name { font-size: 0.95em; font-weight: 700; color: var(--text-bright); margin-top: 0.25rem; }
+.metric-note { font-size: 0.82em; color: var(--text-muted); }
+.hm-item .metric-val { font-size: 1.55em; }
+.hm-item .metric-name { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+.hero-visual-stage {
+	background: var(--bg-card);
+	border: 1px solid var(--border-main);
+	border-radius: 10px;
+	padding: 1.25rem 1.4rem;
+}
+
+.svg-stage-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.4rem;
+	padding-bottom: 0.75rem;
+	margin-bottom: 0.5rem;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.svg-caption { font-size: 12px; color: var(--text-muted); }
+.aig-hero-svg { width: 100%; height: auto; display: block; }
+
+.hero-stat-callout {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 0.9rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid var(--border-subtle);
+}
+
+.big-915x {
+	font-family: var(--font-mono) !important;
+	font-size: 48px !important;
+	font-weight: 800;
+	line-height: 1;
+	background: linear-gradient(135deg, #79c0ff 0%, #388bfd 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.big-stat-label { font-size: 14px; font-weight: 700; color: var(--text-bright); line-height: 1.45; }
+.big-stat-label small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+/* 核心問題 4:6 雙欄對比卡 */
+.cq-split-box {
+background: var(--bg-card);
+border: 1px solid var(--border-main);
+border-left: 3px solid var(--accent-primary);
+border-radius: 8px;
+padding: 1.6rem 1.8rem;
+margin-bottom: 1.4rem;
+display: grid;
+grid-template-columns: 4fr 6fr;
+gap: 2rem;
+align-items: center;
+}
+.cq-split-box code,
+.hypo-stack code { font-size: 13px !important; padding: 0.08em 0.4em !important; vertical-align: baseline; }
+.cq-left .accent-num { font-family: var(--font-mono); color: var(--accent-primary); }
+.cq-left .body-p { margin: 0.65rem 0 0 0; color: var(--text-muted); }
+.cq-right { background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1.1rem 1.3rem; }
+.contrast-bar-group { display: flex; flex-direction: column; gap: 0.85rem; }
+.cbar-row { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 0.9rem; }
+.cbar-label { display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem; }
+.cbar-label span { font-size: 12px; color: var(--text-muted); }
+.cbar-track { height: 12px; background: var(--bg-card); border: 1px solid var(--border-main); border-radius: 999px; overflow: hidden; }
+.cbar-fill { height: 100%; border-radius: 999px; }
+.cbar-fill.muted { background: var(--text-muted); }
+.cbar-fill.primary { background: var(--accent-primary); }
+.cbar-val { font-family: var(--font-mono); font-size: 15px; font-weight: 700; text-align: right; }
+.cbar-val.muted { color: var(--text-muted); }
+.cbar-val.primary { color: var(--accent-primary); }
+.cbar-footnote { margin-top: 0.85rem; padding-top: 0.6rem; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-muted); text-align: right; }
+/* H1 & H2 4:6 雙欄假設卡片 */
+.hypo-stack { display: flex; flex-direction: column; gap: 1.2rem; }
+.hypo-split-card {
+	background: var(--bg-card);
+	border: 1px solid var(--border-main);
+	border-radius: 8px;
+	padding: 1.5rem 1.8rem;
+	display: grid;
+	grid-template-columns: 4fr 6fr;
+	gap: 2rem;
+	align-items: center;
+}
+
+.hypo-title-line { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.8rem; }
+.h-badge {
+font-family: var(--font-mono);
+font-size: 16px;
+font-weight: 700;
+color: var(--accent-primary);
+background: var(--accent-primary-soft);
+border: 1px solid var(--accent-primary-border);
+width: 38px;
+height: 38px;
+border-radius: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+.clean-bullets { margin: 0; padding-left: 1.15rem; color: var(--text-main); }
+.clean-bullets li { margin-bottom: 0.35rem; }
+.clean-bullets li:last-child { margin-bottom: 0; }
+/* 水平管線圖 (Pipeline) */
+.pipeline-track {
+background: var(--bg-main);
+border: 1px solid var(--border-subtle);
+border-radius: 6px;
+padding: 1.15rem 1.25rem;
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+align-items: center;
+gap: 0.75rem;
+}
+.p-box { background: var(--bg-card); border: 1px solid var(--border-main); border-radius: 6px; padding: 0.65rem 0.85rem; }
+.p-text { font-weight: 700; color: var(--text-bright); }
+.p-connector { display: flex; flex-direction: column; align-items: center; min-width: 135px; position: relative; }
+.p-pill {
+font-family: var(--font-mono);
+font-size: 12px;
+font-weight: 700;
+color: var(--accent-primary);
+background: var(--accent-primary-soft);
+border: 1px solid var(--accent-primary-border);
+padding: 0.18rem 0.65rem;
+border-radius: 999px;
+white-space: nowrap;
+margin-bottom: 0.45rem;
+}
+.p-line { width: 100%; height: 2px; background: var(--accent-primary); position: relative; }
+.p-line::after {
+content: '';
+position: absolute;
+right: -1px;
+top: -4px;
+border-top: 5px solid transparent;
+border-bottom: 5px solid transparent;
+border-left: 7px solid var(--accent-primary);
+}
+/* 青綠色統計方法語意覆寫 */
+.h-badge.method-tone,
+.p-connector.method-tone .p-pill {
+color: var(--accent-hover);
+background: rgba(63, 185, 80, 0.12);
+border-color: rgba(63, 185, 80, 0.38);
+}
+.p-connector.method-tone .p-line { background: #2ea043; }
+.p-connector.method-tone .p-line::after { border-left-color: #2ea043; }
+.ppa-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-top: 0.25rem; }
+.ppa-chips span {
+background: var(--bg-main);
+border: 1px solid var(--border-main);
+border-radius: 4px;
+font-size: 13px;
+font-weight: 600;
+color: var(--text-bright);
+text-align: center;
+padding: 0.2rem 0;
+}
+
+/* 四步驟因果流程寬卡 & 無框膠囊特徵列 */
+.term-flow-card {
+	width: 100%;
+	box-sizing: border-box;
+	background: var(--bg-card);
+	border: 1px solid var(--border-main) !important;
+	border-radius: 10px;
+	padding: 1.8rem 2rem;
+	margin-bottom: 2.2rem;
+	overflow: visible;
+}
+
+.term-flow-grid {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0;
+	align-items: stretch;
+}
+
+.tf-step {
+	padding: 0 1.5rem;
+	border-right: 1px dashed var(--border-main);
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.tf-step:first-child { padding-left: 0; }
+.tf-step:last-child { padding-right: 0; border-right: none; }
+
+/* 垂直分隔線正中央的深色圓形 → 箭頭徽章 */
+.tf-step:not(:last-child)::after {
+	content: '→';
+	position: absolute;
+	right: -13px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 26px;
+	height: 26px;
+	background: var(--bg-elevated);
+	border: 1px solid var(--border-main);
+	border-radius: 50%;
+	color: var(--accent-primary);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 2;
+}
+
+.tf-head { margin-bottom: 0.75rem; }
+.neutral-label { color: var(--text-muted) !important; }
+.neutral-math { color: var(--text-bright) !important; }
+
+/* 統一 4 欄中間視覺區高度 (68px 垂直置中)，讓四欄中文說明起點完美切齊 */
+.tf-math {
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--accent-primary);
+	min-height: 68px;
+	margin-bottom: 0.85rem;
+	display: flex;
+	align-items: center;
+}
+
+/* STEP 02 精巧 2 排指令膠囊，高度與其他三欄完全等齊 */
+.tf-ops {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px 6px;
+	min-height: 68px;
+	margin-bottom: 0.85rem;
+	align-items: center;
+	align-content: center;
+}
+
+.tf-ops code {
+	font-size: 11px !important;
+	line-height: 1.3 !important;
+	padding: 2px 6px !important;
+}
+
+.tf-step .body-p code {
+	font-size: 12px !important;
+	padding: 0.06em 0.38em !important;
+}
+
+.tf-step .body-p {
+	margin: 0;
+	color: var(--text-muted);
+}
+
+
+/* 底部無框膠囊特徵列 */
+.feature-pill-bar { padding-top: 0.2rem; }
+.fp-title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.85rem; }
+.fp-heading { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+.fp-hint { font-size: 12px; color: var(--text-muted); }
+.fp-pills-wrap { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.fp-pill {
+background: rgba(22, 27, 34, 0.7);
+border: 1px solid var(--border-main);
+border-radius: 999px;
+padding: 0.38rem 0.95rem;
+font-size: 13px;
+color: var(--text-main);
+cursor: help;
+transition: border-color 0.2s ease, color 0.2s ease;
+}
+.fp-pill strong { font-family: var(--font-mono) !important; color: var(--text-muted) !important; margin-right: 0.3rem; }
+.fp-pill:hover { border-color: var(--accent-primary); color: var(--text-bright); }
+.fp-pill:hover strong { color: var(--accent-primary) !important; }
+/* ---------------------------------------------------------
+5. 方法與團隊模組 (methods.html & team.html)
+--------------------------------------------------------- */
+/* 無框三欄基準列 */
+.baseline-strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+.b-strip-item { border-left: 2px solid var(--accent-primary); padding: 0.2rem 0 0.2rem 1.15rem; }
+.b-strip-item .card-h3 { margin-bottom: 0.55rem !important; }
+.b-strip-item .body-p { margin: 0; color: var(--text-muted); }
+.b-strip-item code { font-size: 12px !important; padding: 0.06em 0.38em !important; }
+/* 雙實驗對照表 */
+.exp-table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border-main); }
+.exp-compare-table { border: none !important; margin: 0 !important; }
+.exp-compare-table th { font-size: 15px; padding: 0.95rem 1.2rem !important; }
+.exp-compare-table td { font-size: 15px; line-height: 1.65; padding: 0.95rem 1.2rem !important; vertical-align: top; }
+.exp-compare-table code { font-size: 12px !important; padding: 0.06em 0.38em !important; }
+.tbl-badge {
+display: inline-block;
+font-family: var(--font-mono) !important;
+font-size: 11px;
+font-weight: 700;
+padding: 0.15rem 0.5rem;
+border-radius: 4px;
+margin-right: 0.45rem;
+vertical-align: middle;
+}
+.tbl-badge.blue { color: var(--accent-primary); background: var(--accent-primary-soft); border: 1px solid var(--accent-primary-border); }
+.tbl-badge.green { color: var(--accent-hover); background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.38); }
+/* macOS 極簡終端機 + 底線式分頁切換 */
+.single-terminal-box {
+background: var(--bg-card);
+border: 1px solid var(--border-main);
+border-radius: 8px;
+overflow: hidden;
+margin-bottom: 1.2rem;
+}
+.st-topbar {
+background: var(--bg-elevated);
+padding: 0 1.1rem;
+min-height: 44px;
+border-bottom: 1px solid var(--border-main);
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 0.75rem;
+}
+.st-left-group { display: flex; align-items: center; gap: 1.2rem; }
+.st-dots { display: flex; align-items: center; gap: 0.42rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.st-path { font-family: var(--font-mono) !important; font-size: 12px; color: var(--text-muted); margin-left: 0.4rem; }
+.st-underline-tabs { display: flex; gap: 0.25rem; }
+.st-utab {
+background: transparent !important;
+border: none !important;
+border-bottom: 2px solid transparent !important;
+border-radius: 0 !important;
+color: var(--text-muted) !important;
+padding: 0.72rem 0.85rem !important;
+font-size: 13.5px !important;
+font-weight: 600;
+cursor: pointer;
+transition: color 0.18s ease, border-color 0.18s ease;
+}
+.st-utab:hover { color: var(--text-bright) !important; }
+.st-utab.active { color: var(--text-bright) !important; border-bottom-color: var(--accent-primary) !important; }
+.st-ghost-copy {
+display: inline-flex;
+align-items: center;
+gap: 0.4rem;
+background: rgba(255, 255, 255, 0.04) !important;
+border: 1px solid var(--border-main) !important;
+color: var(--text-muted) !important;
+padding: 0.28rem 0.7rem !important;
+border-radius: 6px !important;
+font-family: var(--font-mono) !important;
+font-size: 12px !important;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.18s ease;
+}
+.st-ghost-copy:hover {
+background: rgba(255, 255, 255, 0.08) !important;
+border-color: var(--accent-primary) !important;
+color: var(--text-bright) !important;
+}
+.st-pane { display: none; }
+.st-pane.active { display: block; }
+.compact-term-code {
+margin: 0 !important;
+padding: 16px 20px !important;
+background: var(--bg-main) !important;
+font-family: var(--font-mono) !important;
+font-size: 13.5px !important;
+line-height: 1.75 !important;
+overflow-x: auto;
+}
+.compact-term-code .t-cmt { color: #6e7681; }
+.compact-term-code .t-cmd { color: var(--text-bright); font-weight: 500; }
+/* 無框 3 欄式摺疊腳本清單 (Accordion) */
+.script-accordion {
+background: transparent;
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: 8px;
+}
+.script-summary {
+padding: 0.85rem 1.2rem;
+font-size: 15px;
+font-weight: 700;
+color: var(--text-bright);
+cursor: pointer;
+list-style: none;
+display: flex;
+justify-content: space-between;
+align-items: center;
+user-select: none;
+}
+.script-summary::-webkit-details-marker { display: none; }
+.script-summary::before { content: '▶'; font-size: 11px; color: var(--accent-primary); margin-right: 0.65rem; transition: transform 0.2s ease; }
+.script-accordion[open] .script-summary::before { transform: rotate(90deg); }
+.acc-hint { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.clean-script-wrap { padding: 0 1.2rem 0.8rem 1.2rem; overflow-x: auto; }
+.clean-script-table { width: 100%; border-collapse: collapse; background: transparent !important; border: none !important; margin: 0 !important; }
+.clean-script-table thead th {
+background: transparent !important;
+border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+color: var(--text-muted) !important;
+font-size: 13px !important;
+font-weight: 700;
+padding: 0.7rem 0.5rem !important;
+}
+.clean-script-table tbody td {
+background: transparent !important;
+border-top: none !important;
+border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+padding: 0.75rem 0.5rem !important;
+font-size: 14.5px !important;
+color: var(--text-main) !important;
+}
+.clean-script-table tbody tr:last-child td { border-bottom: none !important; }
+.clean-script-table .mono-file { font-family: var(--font-mono) !important; font-size: 13.5px !important; font-weight: 600; color: var(--accent-primary) !important; }
+.clean-script-table .mono-io { font-family: var(--font-mono) !important; font-size: 13px !important; color: #7ee787 !important; }
+.clean-script-table .io-arr { color: var(--text-muted) !important; margin: 0 0.25rem; }
+/* 團隊成員卡片 */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.4rem; }
+.member-card { padding: 1.6rem; }
+.member-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 0.8rem;
+border-bottom: 1px solid var(--border-subtle);
+padding-bottom: 0.8rem;
+}
+.member-name { font-size: 1.25em; font-weight: 700; color: var(--text-bright); }
+.member-id { font-size: 0.88em; color: var(--text-muted); margin-left: 0.5rem; }
+.role-pill,
+.role-pill.blue {
+background: var(--accent-primary-soft);
+border: 1px solid var(--accent-primary-border);
+color: var(--accent-primary);
+padding: 0.2rem 0.65rem;
+border-radius: 6px;
+font-size: 0.82em;
+font-weight: 500;
+}
+.member-tasks { margin: 0.6rem 0 0 1.2rem; padding: 0; color: var(--text-main); line-height: 1.75; font-size: 0.96em; }
+.member-tasks li { margin-bottom: 0.4rem; }
+/* 團隊頁：無框學術引文列 */
+.clean-ref-list { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.clean-ref-row {
+display: grid;
+grid-template-columns: 160px 1fr;
+gap: 1.5rem;
+align-items: baseline;
+padding: 1.15rem 0;
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ref-kicker { font-family: var(--font-mono) !important; font-size: 13px; font-weight: 700; color: var(--accent-primary); letter-spacing: 0.04em; }
+.ref-body { font-size: 15px; line-height: 1.7; color: var(--text-main); }
+.ref-body code { font-size: 13px !important; padding: 0.08em 0.4em !important; }
+.ref-link {
+display: inline-block;
+margin-left: 0.5rem;
+color: var(--accent-primary);
+text-decoration: none;
+border-bottom: 1px dashed var(--accent-primary);
+font-size: 14px;
+}
+.ref-link:hover { color: var(--text-bright); border-bottom-style: solid; }
+/* 團隊頁：AI 工具使用揭露聲明三欄卡片 */
+.ai-disclosure-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.ai-disclosure-grid .dark-card { margin-bottom: 0; }
+.ai-disclosure-grid .sec-label { color: var(--accent-primary) !important; }
+.ai-disclosure-grid h3 { font-size: 20px !important; margin-bottom: 0.65rem !important; }
+.ai-disclosure-grid p { font-size: 15px !important; color: var(--text-muted) !important; line-height: 1.7 !important; margin: 0 !important; }
+/* ---------------------------------------------------------
+6. 實驗結果與 Dashboard 模組 (results.html)
+--------------------------------------------------------- */
+/* 無框橫向 4 指標列 */
+.open-kpi-strip {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+border-top: 1px solid var(--border-subtle);
+border-bottom: 1px solid var(--border-subtle);
+padding: 1.4rem 0;
+}
+.okpi-col { padding: 0 1.5rem; border-right: 1px solid var(--border-main); }
+.okpi-col:first-child { padding-left: 0; }
+.okpi-col:last-child { padding-right: 0; border-right: none; }
+.okpi-val { font-family: var(--font-mono) !important; font-size: 28px; font-weight: 700; color: var(--accent-primary); line-height: 1.2; margin-bottom: 0.35rem; }
+.okpi-val.muted { color: var(--text-muted); }
+.okpi-title { font-size: 18px; font-weight: 700; color: var(--text-bright); margin-bottom: 0.35rem; }
+.dash-p, .dash-bullets li { color: var(--text-muted); margin: 0; }
+.dash-bullets { margin: 0.8rem 0 0 1.15rem; padding: 0; }
+.dash-bullets li { margin-bottom: 0.45rem; color: var(--text-main); }
+/* 電路間變異動態長條圖（58% : 38% 緊湊比例 + 132px 完整電路名 + 頭尾極端值高亮） */
+.variance-layout {
+	display: grid;
+	grid-template-columns: 58fr 38fr;
+	gap: 4%;
+	align-items: start;
+}
+
+.bar-chart-panel {
+	padding: 1.4rem 1.6rem;
+	margin-bottom: 0;
+}
+
+.bar-chart-header {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.85em;
+	font-weight: 700;
+	color: var(--text-muted);
+	border-bottom: 1px solid var(--border-main);
+	padding-bottom: 0.6rem;
+	margin-bottom: 0.8rem;
+}
+
+.circuit-bars-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.42rem;
+}
+
+.c-bar-row {
+	display: grid;
+	grid-template-columns: 132px 1fr 52px;
+	align-items: center;
+	gap: 0.8rem;
+	font-size: 0.85em;
+}
+
+.c-bar-name {
+	font-family: var(--font-mono);
+	color: var(--text-main);
+	text-align: right;
+	white-space: nowrap;
+}
+
+.c-bar-track {
+	background: var(--bg-main);
+	border: 1px solid var(--border-subtle);
+	border-radius: 4px;
+	height: 13px;
+	overflow: hidden;
+}
+
+.c-bar-fill {
+	height: 100%;
+	width: 0%;
+	background: rgba(56, 139, 253, 0.65);
+	border-radius: 3px;
+	transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 頭尾極端值高亮：首筆 mem_ctrl 亮青綠、末筆 vga_lcd 橘紅 */
+.c-bar-row.top-item .c-bar-name,
+.c-bar-row.top-item .c-bar-val {
+	color: var(--accent-hover);
+	font-weight: 700;
+}
+.c-bar-row.top-item .c-bar-fill {
+	background: var(--accent-hover);
+}
+
+.c-bar-row.low-item .c-bar-name,
+.c-bar-row.low-item .c-bar-val {
+	color: var(--accent-warn);
+	font-weight: 700;
+}
+.c-bar-row.low-item .c-bar-fill {
+	background: var(--accent-warn);
+	min-width: 5px;
+}
+
+.c-bar-val {
+	font-family: var(--font-mono);
+	color: var(--text-bright);
+	font-weight: 600;
+	text-align: right;
+}
+
+/* 91.5x 右側無框文字區（上下舒展排列） */
+.variance-open-text {
+	display: flex;
+	flex-direction: column;
+	gap: 1.8rem;
+	padding-top: 0.4rem;
+}
+
+.v-big-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	padding-bottom: 1.4rem;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.v-big-top-row {
+	display: flex;
+	align-items: baseline;
+	gap: 0.9rem;
+	flex-wrap: wrap;
+}
+
+.v-big-num {
+	font-family: var(--font-mono) !important;
+	font-size: 48px !important;
+	font-weight: 800;
+	color: var(--accent-hover);
+	line-height: 1;
+}
+
+.v-big-sub {
+	font-size: 14px;
+	color: var(--text-muted);
+}
+
+.v-open-block h3 {
+	margin-bottom: 0.45rem !important;
+}
+
+/* 交互式圖表分頁與 ECharts 畫布 */
+/* 交互式圖表分頁與 ECharts 畫布 */
+.chart-tabs-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 1.2rem;
+}
+
+.chart-tab-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 10px 18px !important;
+	line-height: 1.2 !important;
+	background: rgba(255, 255, 255, 0.03) !important;
+	border: 1px solid rgba(255, 255, 255, 0.1) !important;
+	border-radius: 8px !important;
+	box-shadow: none !important;
+	color: #94a3b8 !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	cursor: pointer;
+	transition: all 0.2s ease !important;
+}
+
+.chart-tab-btn:hover {
+	background: rgba(255, 255, 255, 0.06) !important;
+	color: #e2e8f0 !important;
+	border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.chart-tab-btn.active {
+	background: rgba(37, 99, 235, 0.14) !important;
+	border-color: #3b82f6 !important;
+	color: #ffffff !important;
+	font-weight: 600 !important;
+	box-shadow: 0 0 14px rgba(59, 130, 246, 0.18) !important;
+}
+.chart-stage { background: var(--bg-card); border: 1px solid var(--border-main); border-radius: 10px; padding: 1.6rem; }
+.chart-pane { display: none; animation: fadeInPane 0.28s ease; }
+.chart-pane.active { display: block; }
+@keyframes fadeInPane {
+from { opacity: 0; transform: translateY(4px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.chart-showcase { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.8rem; align-items: center; }
+.echarts-canvas { width: 100%; height: 380px; background: transparent; }
+.showcase-img-box { background: #ffffff; border-radius: 8px; padding: 0.8rem; display: flex; align-items: center; justify-content: center; }
+.showcase-img-box img { max-width: 100%; max-height: 430px; height: auto; display: block; }
+.showcase-info h3 { font-size: 1.3em !important; margin-bottom: 0.6rem !important; }
+.showcase-info p { color: var(--text-main); font-size: 0.95em; line-height: 1.7; margin-bottom: 0.9rem; }
+/* 面積熱圖迷你數據卡 */
+.heatmap-mini-kpis {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 0.65rem;
+margin: 0.9rem 0 1rem 0;
+}
+.hm-kpi-box {
+background: var(--bg-main);
+border: 1px solid var(--border-main);
+border-radius: 6px;
+padding: 0.65rem 0.75rem;
+text-align: center;
+}
+.hm-kpi-box.good { border-top: 2px solid var(--accent-primary); }
+.hm-kpi-box.muted { border-top: 2px solid var(--border-main); }
+.hm-kpi-val { font-family: var(--font-mono); font-size: 1.08em; font-weight: 700; color: var(--text-bright); margin-bottom: 0.2rem; }
+.hm-kpi-box.good .hm-kpi-val { color: var(--accent-primary); }
+.hm-kpi-box.muted .hm-kpi-val { color: var(--text-muted); }
+/* 留一電路驗證迷你表格 */
+.loo-mini-table th, .loo-mini-table td { padding: 0.52rem 0.75rem !important; font-size: 0.88em; }
+.loo-mini-table .num-bad { font-family: var(--font-mono); text-align: right; color: var(--text-muted) !important; }
+.loo-mini-table .num-best { font-family: var(--font-mono); text-align: right; color: var(--accent-primary) !important; }
+.loo-mini-table .num-neutral { font-family: var(--font-mono); text-align: right; color: var(--text-bright) !important; }
+.loo-mini-table .note-muted { color: var(--text-muted) !important; font-size: 0.84em; }
+.loo-mini-table .note-best { color: var(--accent-primary) !important; font-size: 0.84em; }
+.loo-mini-table tr.row-best td { background: var(--accent-primary-soft) !important; }
+/* 無框失敗分析與異常排錯橫幅 */
+.failure-dashboard-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 1.3rem; }
+.cause-pair { padding-bottom: 1.15rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border-subtle); }
+.cp-problem { font-family: var(--font-mono) !important; font-size: 18px; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.35rem; }
+.anomaly-banner {
+background: var(--bg-card);
+border: 1px solid var(--border-main);
+border-left: 3px solid var(--accent-primary);
+border-radius: 8px;
+padding: 1.1rem 1.4rem;
+display: flex;
+flex-wrap: wrap;
+gap: 0.8rem 1.2rem;
+align-items: center;
+}
+.anomaly-badge {
+font-family: var(--font-mono);
+font-size: 0.78em;
+font-weight: 700;
+color: var(--accent-primary);
+background: var(--accent-primary-soft);
+padding: 0.25rem 0.65rem;
+border-radius: 4px;
+flex-shrink: 0;
+}
+.anomaly-content { flex: 1 1 600px; font-size: 0.93em; color: var(--text-main); line-height: 1.65; }
+/* 無框 2 欄結論與未來方向 */
+.takeaway-banner {
+background: var(--bg-card);
+border: 1px solid var(--accent-primary-border);
+border-left: 4px solid var(--accent-primary);
+border-radius: 8px;
+padding: 1rem 1.4rem;
+margin-bottom: 1.5rem;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.75rem 1rem;
+}
+.takeaway-tag {
+font-family: var(--font-mono);
+font-size: 0.76em;
+font-weight: 700;
+color: var(--accent-primary);
+background: var(--accent-primary-soft);
+border: 1px solid var(--accent-primary-border);
+padding: 0.22rem 0.65rem;
+border-radius: 4px;
+letter-spacing: 0.04em;
+}
+.takeaway-text { font-size: 1.05em; font-weight: 700; color: var(--text-bright); line-height: 1.5; }
+.open-two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 0.5rem; }
+.open-num-row { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.35rem; }
+.on-num { font-family: var(--font-mono) !important; font-size: 18px; font-weight: 700; line-height: 1.4; flex-shrink: 0; }
+.on-num.blue { color: var(--accent-primary); }
+.on-num.green { color: var(--accent-hover); }
+.open-num-row strong { display: block; margin-bottom: 0.3rem !important; }
+/* ---------------------------------------------------------
+7. 響應式斷點統一管理 (RWD)
+--------------------------------------------------------- */
+@media screen and (max-width: 1080px) {
+.term-flow-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.tf-step { padding: 0; border-right: none; }
+.tf-step::after { display: none; }
+}
+@media screen and (max-width: 960px) {
+.variance-layout,
+.chart-showcase,
+.cq-split-box,
+.hypo-split-card,
+.failure-dashboard-grid,
+.open-two-cols {
+grid-template-columns: 1fr;
+gap: 1.2rem;
+}
+.pipeline-track { grid-template-columns: 1fr; }
+.p-connector { padding: 0.4rem 0; }
+.open-kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.okpi-col { border-right: none; padding: 0; }
+}
+@media screen and (max-width: 900px) {
+.hero-section,
+.baseline-strip-grid,
+.ai-disclosure-grid {
+grid-template-columns: 1fr;
+gap: 1.2rem;
+}
+}
+@media screen and (max-width: 768px) {
+.clean-ref-row {
+grid-template-columns: 1fr;
+gap: 0.35rem;
+}
+}
+@media screen and (max-width: 640px) {
+.hero-inline-metrics { grid-template-columns: repeat(2, 1fr); }
+.term-flow-grid,
+.heatmap-mini-kpis { grid-template-columns: 1fr; }
+}
+/* =========================================================
+   26. 全站右下角「回到頂部」浮動按鈕 (毛玻璃半透明正圓形)
+   ========================================================= */
+#back-to-top-btn {
+	position: fixed !important;
+	right: 28px !important;
+	bottom: 28px !important;
+	z-index: 999 !important;
+	width: 44px !important;
+	min-width: 0 !important;
+	max-width: 44px !important;
+	height: 44px !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	background: rgba(56, 139, 253, 0.14) !important;
+	backdrop-filter: blur(12px) saturate(160%) !important;
+	-webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+	border: 1px solid rgba(240, 246, 252, 0.25) !important;
+	border-radius: 50% !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+	color: #f0f6fc !important;
+	cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(10px);
+	transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease !important;
+}
+
+#back-to-top-btn.show {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+#back-to-top-btn:hover {
+	background: rgba(31, 111, 235, 0.85) !important;
+	border-color: var(--accent-primary) !important;
+	color: #ffffff !important;
+}
+
+@media screen and (max-width: 640px) {
+	#back-to-top-btn {
+		right: 18px !important;
+		bottom: 18px !important;
+		width: 40px !important;
+		max-width: 40px !important;
+		height: 40px !important;
+	}
+}
+
+/* =========================================================
+   27. 首頁 Hero 四段式連動過渡 & 主次輔三層行動按鈕
+   ========================================================= */
+.hero-inline-metrics,
+.hero-visual-stage {
+	transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.seq-hidden {
+	opacity: 0 !important;
+	transform: translateY(14px) !important;
+	pointer-events: none;
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	margin-top: 24px;
+}
+
+.hero-actions a {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	padding: 11px 22px !important;
+	border-radius: 8px !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+	transition: opacity 0.4s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease !important;
+}
+
+/* 1. 主按鈕：深海藍漸層＋微外發光 */
+.hero-actions .btn-primary {
+	background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+	color: #ffffff !important;
+	border: 1px solid rgba(96, 165, 250, 0.45) !important;
+	box-shadow: 0 4px 18px rgba(37, 99, 235, 0.28) !important;
+}
+
+.hero-actions .btn-primary:hover {
+	background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+	border-color: rgba(147, 197, 253, 0.75) !important;
+	box-shadow: 0 6px 24px rgba(59, 130, 246, 0.45) !important;
+	transform: translateY(-2px);
+}
+
+.hero-actions .btn-primary:hover .icon-arrow {
+	transform: translateX(4px);
+}
+
+/* 2. 次按鈕：半透明玻璃細邊框 */
+.hero-actions .btn-secondary {
+	background: rgba(255, 255, 255, 0.04) !important;
+	color: #e2e8f0 !important;
+	border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.hero-actions .btn-secondary:hover {
+	background: rgba(59, 130, 246, 0.08) !important;
+	border-color: #3b82f6 !important;
+	color: #ffffff !important;
+	transform: translateY(-2px);
+}
+
+/* 3. 外部連結：去框化純文字＋外連圖示 */
+.hero-actions .btn-ghost {
+	background: transparent !important;
+	color: #94a3b8 !important;
+	border: 1px solid transparent !important;
+	padding-left: 12px !important;
+	padding-right: 12px !important;
+}
+
+.hero-actions .btn-ghost:hover {
+	color: #60a5fa !important;
+}
+
+.hero-actions .btn-ghost:hover .icon-ext {
+	transform: translate(2px, -2px);
+}
+
+.icon-arrow,
+.icon-ext {
+	transition: transform 0.25s ease;
+}
+
+/* 開場動畫初始隱藏狀態 */
+.btn-pop-hidden {
+	opacity: 0 !important;
+	transform: translateY(12px) scale(0.92) !important;
+	pointer-events: none;
+}
+
+/* =========================================================
+   28. AIG 圖轉換 4 秒四階段無縫循環微動畫 (SVG Keyframes)
+   階段1 (0–30%): 訊號掃描 | 階段2 (30–50%): 算子啟動
+   階段3 (50–80%): 右圖點亮 | 階段4 (80–100%): 停頓重置
+   ========================================================= */
+
+/* 階段 1 (0.0s – 1.2s)：輸入脈衝與反相邊閃爍 */
+.svg-pulse-in {
+	stroke-dasharray: 16 42;
+	animation: pulseInFlow 4s ease-in-out infinite;
+}
+
+.svg-pulse-out {
+	stroke-dasharray: 18 44;
+	animation: pulseOutFlow 4s ease-in-out infinite;
+}
+
+.svg-inv-edge,
+.svg-inv-dot {
+	animation: invBlink 4s ease-in-out infinite;
+}
+
+@keyframes pulseInFlow {
+	0%   { stroke-dashoffset: 58; opacity: 0; }
+	5%   { opacity: 1; }
+	18%  { stroke-dashoffset: 0; opacity: 0.9; }
+	24%  { opacity: 0; }
+	100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pulseOutFlow {
+	0%, 12% { stroke-dashoffset: 62; opacity: 0; }
+	16%     { opacity: 1; }
+	30%     { stroke-dashoffset: 0; opacity: 0.95; }
+	35%     { opacity: 0; }
+	100%    { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes invBlink {
+	0%, 100% { opacity: 0.75; }
+	10%, 22% { opacity: 0.25; }
+	16%, 28% { opacity: 1; filter: drop-shadow(0 0 4px #58a6ff); }
+}
+
+/* 階段 2 (1.2s – 2.0s)：rewrite -z 膠囊呼吸發光 + 向右光波 */
+.svg-op-pill {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: opPillGlow 4s ease-in-out infinite;
+}
+
+.svg-op-wave {
+	stroke-dasharray: 24 52;
+	animation: opArrowWave 4s ease-in-out infinite;
+}
+
+@keyframes opPillGlow {
+	0%, 28%  { transform: scale(1); filter: none; }
+	40%      { transform: scale(1.06); filter: drop-shadow(0 0 8px rgba(63, 185, 80, 0.75)); }
+	52%, 100%{ transform: scale(1); filter: none; }
+}
+
+@keyframes opArrowWave {
+	0%, 30%  { stroke-dashoffset: 76; opacity: 0; }
+	34%      { opacity: 1; }
+	50%      { stroke-dashoffset: 0; opacity: 1; }
+	55%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* 階段 3 & 4 (2.0s – 4.0s)：右側精簡圖點亮、波紋擴散與穩態停頓 */
+.svg-opt-lines {
+	stroke-dasharray: 64;
+	animation: optLinesLight 4s ease-out infinite;
+}
+
+.svg-opt-node {
+	animation: optNodeGlow 4s ease-in-out infinite;
+}
+
+.svg-opt-title {
+	animation: optTitleFlash 4s ease-in-out infinite;
+}
+
+.svg-ripple {
+	transform-box: fill-box;
+	transform-origin: center;
+	opacity: 0;
+	animation: nodeRipple 4s ease-out infinite;
+}
+
+.svg-ripple-delay {
+	animation-delay: 0.16s;
+}
+
+@keyframes optLinesLight {
+	0%, 48%  { stroke-dashoffset: 64; opacity: 0; }
+	64%      { stroke-dashoffset: 0; opacity: 1; }
+	90%      { stroke-dashoffset: 0; opacity: 0.85; }
+	100%     { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes optNodeGlow {
+	0%, 48%  { opacity: 0.55; filter: none; }
+	62%, 88% { opacity: 1; filter: drop-shadow(0 0 6px rgba(63, 185, 80, 0.65)); }
+	100%     { opacity: 0.55; filter: none; }
+}
+
+@keyframes optTitleFlash {
+	0%, 50%  { opacity: 0.7; filter: none; }
+	62%      { opacity: 1; filter: drop-shadow(0 0 6px rgba(63, 185, 80, 0.7)); }
+	88%      { opacity: 0.95; filter: none; }
+	100%     { opacity: 0.7; filter: none; }
+}
+
+@keyframes nodeRipple {
+	0%, 52%  { transform: scale(1); opacity: 0; }
+	56%      { opacity: 0.85; }
+	78%      { transform: scale(1.75); opacity: 0; }
+	100%     { transform: scale(1.75); opacity: 0; }
+}
+
+/* =========================================================
+   29. 全站捲動依序浮現動畫 (Scroll Reveal)
+   ========================================================= */
+.reveal-on-scroll {
+	opacity: 0 !important;
+	transform: translateY(22px) !important;
+	transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.reveal-on-scroll.is-visible {
+	opacity: 1 !important;
+	transform: translateY(0) !important;
+}
+
+/* =========================================================
+   30. H1 & H2 右側數據管線 3 秒循環脈衝動畫 (Data Pipeline Pulse)
+   階段1 (0–27%): 輸入端點亮 | 階段2 (27–60%): 流光穿越與模型發亮
+   階段3 (60–87%): 輸出端點亮 (H2 四指標波浪亮起) | 階段4 (87–100%): 淡出
+   ========================================================= */
+
+/* 允許模型膠囊與連接線承載流光 */
+.hypo-split-card .p-connector.method-tone .p-line {
+	overflow: hidden;
+}
+
+/* 階段 2：連接線上由左向右滑過的亮光脈衝 */
+.hypo-split-card .p-connector.method-tone .p-line::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -40%;
+	width: 40%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent 0%, #7ee787 55%, #ffffff 100%);
+	animation: pipeBeamSlide 3s ease-in-out infinite;
+}
+
+/* 階段 1：左側輸入方塊 (INPUT / CONTROL) 微亮 */
+.hypo-split-card .pipeline-track .p-box:first-child {
+	animation: pipeInputGlow 3s ease-in-out infinite;
+}
+
+/* 階段 2：上方統計方法膠囊微發光並上浮 1px */
+.hypo-split-card .p-connector.method-tone .p-pill {
+	animation: pipePillPulse 3s ease-in-out infinite;
+}
+
+/* 階段 3：右側輸出方塊 (OUTPUT / 4 PPA METRICS) 點亮確認 */
+.hypo-split-card .pipeline-track .p-box:last-child {
+	animation: pipeOutputGlow 3s ease-in-out infinite;
+}
+
+/* H2 專屬：4 PPA METRICS 四個小標籤依序間隔 0.1s 波浪微亮 */
+.hypo-split-card .ppa-chips span {
+	animation: ppaChipWave 3s ease-in-out infinite;
+}
+.hypo-split-card .ppa-chips span:nth-child(1) { animation-delay: 1.5s; }
+.hypo-split-card .ppa-chips span:nth-child(2) { animation-delay: 1.6s; }
+.hypo-split-card .ppa-chips span:nth-child(3) { animation-delay: 1.7s; }
+.hypo-split-card .ppa-chips span:nth-child(4) { animation-delay: 1.8s; }
+
+/* H2 卡片整體與 H1 錯開 1.5 秒，營造雙管線交替運算韻律 */
+.hypo-split-card:nth-child(2) .pipeline-track .p-box:first-child,
+.hypo-split-card:nth-child(2) .p-connector.method-tone .p-line::before,
+.hypo-split-card:nth-child(2) .p-connector.method-tone .p-pill,
+.hypo-split-card:nth-child(2) .pipeline-track .p-box:last-child {
+	animation-delay: 1.5s;
+}
+
+/* 關鍵影格定義（總長 3s） */
+@keyframes pipeInputGlow {
+	0%, 32%, 100% {
+		border-color: var(--border-main);
+		box-shadow: none;
+	}
+	14% {
+		border-color: rgba(63, 185, 80, 0.65);
+		box-shadow: 0 0 12px rgba(63, 185, 80, 0.18);
+	}
+}
+
+@keyframes pipeBeamSlide {
+	0%, 25% { left: -40%; opacity: 0; }
+	30%     { opacity: 1; }
+	58%     { left: 100%; opacity: 1; }
+	62%, 100% { left: 100%; opacity: 0; }
+}
+
+@keyframes pipePillPulse {
+	0%, 26%, 64%, 100% {
+		transform: translateY(0);
+		border-color: rgba(63, 185, 80, 0.38);
+		box-shadow: none;
+	}
+	44% {
+		transform: translateY(-1px);
+		border-color: #56d364;
+		box-shadow: 0 0 12px rgba(63, 185, 80, 0.45);
+	}
+}
+
+@keyframes pipeOutputGlow {
+	0%, 56%, 90%, 100% {
+		border-color: var(--border-main);
+		box-shadow: none;
+	}
+	72% {
+		border-color: rgba(63, 185, 80, 0.7);
+		box-shadow: 0 0 14px rgba(63, 185, 80, 0.22);
+	}
+}
+
+@keyframes ppaChipWave {
+	0%, 56%, 84%, 100% {
+		border-color: var(--border-main);
+		background: var(--bg-main);
+		color: var(--text-bright);
+	}
+	68% {
+		border-color: #3fb950;
+		background: rgba(63, 185, 80, 0.16);
+		color: #7ee787;
+	}
+}
+/* =========================================================
+   31. 全站頁尾章節導覽卡片 (Prev / Next Chapter Elevation Cards)
+   ========================================================= */
+.chapter-nav-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 48px;
+	padding-top: 24px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chapter-nav-wrapper.only-next {
+	justify-content: flex-end;
+}
+
+.chapter-card {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 28px !important;
+	padding: 15px 22px 15px 26px !important;
+	background: linear-gradient(180deg, rgba(30, 41, 59, 0.65) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
+	border: 1px solid rgba(255, 255, 255, 0.1) !important;
+	border-top-color: rgba(255, 255, 255, 0.18) !important;
+	border-radius: 12px !important;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+	text-decoration: none !important;
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+	            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+	            border-color 0.28s ease,
+	            background 0.28s ease !important;
+}
+
+.chapter-card.prev {
+	padding: 15px 26px 15px 22px !important;
+}
+
+.chapter-text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	text-align: left;
+}
+
+.chapter-card.prev .chapter-text {
+	text-align: right;
+}
+
+.chapter-label {
+	font-family: var(--font-mono) !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.1em !important;
+	color: #64748b !important;
+	transition: color 0.25s ease;
+}
+
+.chapter-title {
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	color: #e2e8f0 !important;
+	transition: color 0.25s ease;
+}
+
+.chapter-icon-circle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.05);
+	color: #94a3b8;
+	flex-shrink: 0;
+	transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Hover 立體浮起 + 頂部高光點亮 + 圓形箭頭滑動 */
+.chapter-card:hover {
+	background: linear-gradient(180deg, rgba(37, 99, 235, 0.14) 0%, rgba(15, 23, 42, 0.92) 100%) !important;
+	border-color: rgba(59, 130, 246, 0.45) !important;
+	border-top-color: rgba(147, 197, 253, 0.65) !important;
+	transform: translateY(-4px) !important;
+	box-shadow:
+		0 14px 28px -6px rgba(0, 0, 0, 0.65),
+		0 0 20px rgba(59, 130, 246, 0.2),
+		inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.chapter-card:hover .chapter-label { color: #60a5fa !important; }
+.chapter-card:hover .chapter-title { color: #ffffff !important; }
+
+.chapter-card:hover .chapter-icon-circle {
+	background: #2563eb;
+	color: #ffffff;
+	transform: translateX(4px);
+}
+
+.chapter-card.prev:hover .chapter-icon-circle {
+	transform: translateX(-4px);
+}
+
+/* 點擊瞬間下沉回饋 */
+.chapter-card:active {
+	transform: translateY(-1px) !important;
+	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5) !important;
+}
+
+@media screen and (max-width: 640px) {
+	.chapter-nav-wrapper { flex-direction: column; align-items: stretch; }
+	.chapter-card { width: 100%; box-sizing: border-box; }
+}
+/* =========================================================
+   32. 雙層級對照實驗設計表格：捲動逐列依序浮現 (Row Stagger)
+   ========================================================= */
+.exp-table-wrap tbody tr {
+	opacity: 0;
+	transform: translateY(12px);
+	transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-table-wrap tbody tr.row-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* =========================================================
+   33. 失敗分析右側 01 / 02 / 03 捲動依序滑入 (Limitation Stagger)
+   ========================================================= */
+.limitation-reveal {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+	            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.limitation-reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+/* =========================================================
+   34. 團隊成員卡片專屬：雷射閃卡斜向掃光特效 (Foil Card Sweep)
+   ========================================================= */
+.team-grid .member-card,
+.sec-block:first-of-type .dark-card {
+	position: relative;
+	overflow: hidden;
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+	            border-color 0.3s ease,
+	            box-shadow 0.3s ease !important;
+}
+
+/* 斜向高光掃光層 */
+.team-grid .member-card::before,
+.sec-block:first-of-type .dark-card::before {
+	content: '';
+	position: absolute;
+	top: -50%;
+	left: -130%;
+	width: 75%;
+	height: 200%;
+	background: linear-gradient(
+		115deg,
+		transparent 20%,
+		rgba(88, 166, 255, 0.14) 42%,
+		rgba(255, 255, 255, 0.32) 50%,
+		rgba(88, 166, 255, 0.14) 58%,
+		transparent 80%
+	);
+	transform: rotate(22deg);
+	pointer-events: none;
+	z-index: 3;
+}
+
+/* 滑鼠移入瞬間觸發光束從左上斜向閃過 */
+.team-grid .member-card:hover::before,
+.sec-block:first-of-type .dark-card:hover::before {
+	animation: foilCardSweep 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.team-grid .member-card:hover,
+.sec-block:first-of-type .dark-card:hover {
+	border-color: rgba(88, 166, 255, 0.6) !important;
+	transform: translateY(-4px) !important;
+	box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 139, 253, 0.2) !important;
+}
+
+@keyframes foilCardSweep {
+	0%   { left: -130%; }
+	100% { left: 165%; }
+}
+/* =========================================================
+   35. 導覽列與引文區 GitHub 圖示連結
+   ========================================================= */
+.nav-github-link {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	padding: 4px 10px !important;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid var(--border-main) !important;
+	border-radius: 6px;
+	color: var(--text-main) !important;
+	font-family: var(--font-mono) !important;
+	font-size: 13px !important;
+	transition: all 0.2s ease !important;
+}
+
+.nav-github-link:hover {
+	border-color: var(--accent-primary) !important;
+	background: var(--accent-primary-soft) !important;
+	color: var(--text-bright) !important;
+}
+
+.nav-github-icon {
+	width: 16px;
+	height: 16px;
+	object-fit: contain;
+	display: block;
+}
+
